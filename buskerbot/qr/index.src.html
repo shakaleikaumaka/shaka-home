@@ -1,10 +1,12 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- SPDX-FileCopyrightText: 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana -->
-<!-- BuskerBot QR — shakaleikaumaka.com/buskerbot/qr (ethereumbard.com/buskerbot/qr redirects here). Shaka's order, 5 Dec 2026, the first day
-     of Hanukkah: an old MacBook on the A/V desk, Popo's blanket folded over its corner, his photos shuffling on the screen, a small QR bottom-left,
-     his heart and signature on the right. Drawn and assembled by machines of the Open Source Orchestra ʻohana.
-     SOURCE TEMPLATE: tools/build.py injects the signature strokes, the QR path and the surf agent into index.html — edit THIS file, then rebuild.
+<!-- BuskerBot QR — shakaleikaumaka.com/buskerbot/qr (ethereumbard.com/buskerbot/qr redirects here). The Bard's screen at the jam, drawn
+     from Shaka's own photos of the A/V desk (5 Dec 2026): three tall banners, a palm, Popo's patchwork quilt over the desk, the orange mixer,
+     an old MacBook with his photos shuffling, a studio monitor, a pink neon Ethereum diamond, a ukulele and a guitar on stands, and a small
+     clover friend. A small QR bottom-left, his heart and signature on the right. Drawn and assembled by machines of the Open Source Orchestra ʻohana.
+     SOURCE TEMPLATE: tools/build.py injects the signature strokes, the QR path, the surf agent, the photo pool and the blanket texture into
+     index.html — edit THIS file, then rebuild (python3 -I tools/build.py).
      Words and drawings CC BY-SA 4.0 · code GPL-3.0-or-later · the signature is Shaka's own mark (LicenseRef-Shaka-Signature.txt) ·
      the surf agent is the ʻohana's (Built by Open Source Orchestra, GPL-3.0-or-later) · photos: photos/CREDITS.md. -->
 <html lang="en">
@@ -18,127 +20,174 @@
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 </head>
 <body>
+<!-- the backdrop: a full-bleed stage behind the poster for the other scenes (wormhole · nature · cosmos · photos · title); empty on the desk -->
+<div id="backdrop" aria-hidden="true"></div>
 <main>
   <div class="top">
     <p><a href="/buskerbot/">← BuskerBot · the Ethereum Bard's stage</a></p>
-    <p>🕎 the first day of Hanukkah · 5 December 2026</p>
+    <p>🌺 gift the Bard · scan the small code with any wallet</p>
   </div>
 
   <figure class="poster" aria-labelledby="scene-cap">
-    <svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing: an old white MacBook, a little worn, open on the wooden A/V desk; a mixer with faders on a rack to the left, a small speaker on a stand to the right, a microphone on its stand, cables everywhere. Popo's blanket, a woven Hawaiian pattern, is folded over the desk's front corner, and a small menorah with its first candle lit stands beside the laptop. The screen shows photos of Shaka.">
+    <svg class="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing of the A/V desk at the jam: three tall colourful banners hang in front of grey curtains, a palm plant stands to the left. Popo's blanket, a bright patchwork quilt, is draped over the desk above a purple cloth. On it: an orange mixer, an old white MacBook showing photos of Shaka, a black studio monitor, and a small green clover friend with a round white face, mid-stride. A pink neon Ethereum diamond glows on the wall. A ukulele and an acoustic guitar wait on their stands, a speaker on its stand and a microphone to the right, cables everywhere.">
       <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2bd"/><stop offset="1" stop-color="#fff1dd"/></linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b07a"/><stop offset="1" stop-color="#c58d53"/></linearGradient>
-        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5633"/><stop offset="1" stop-color="#5a3b24"/></linearGradient>
-        <linearGradient id="woodfront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e331f"/><stop offset="1" stop-color="#3a2517"/></linearGradient>
+        <pattern id="curtain" width="72" height="620" patternUnits="userSpaceOnUse">
+          <rect width="72" height="620" fill="#d3d4d9"/>
+          <path d="M10 0 V620" stroke="#c2c3c9" stroke-width="10" opacity=".8"/><path d="M40 0 V620" stroke="#e1e2e6" stroke-width="12"/><path d="M58 0 V620" stroke="#c8c9cf" stroke-width="5"/>
+        </pattern>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efece6"/><stop offset="1" stop-color="#d9d4cb"/></linearGradient>
+        <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3d9e"/><stop offset="1" stop-color="#4b2a74"/></linearGradient>
         <linearGradient id="poly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f1ea"/><stop offset="1" stop-color="#d6d2c6"/></linearGradient>
         <linearGradient id="polybase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e3da"/><stop offset="1" stop-color="#c9c5b9"/></linearGradient>
-        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F59E0B" stop-opacity=".38"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
-        <radialGradient id="screenglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0284C7" stop-opacity=".14"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>
-        <radialGradient id="flameg" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7a3d" stop-opacity=".9"/></radialGradient>
-        <symbol id="note" viewBox="0 0 22 32" overflow="visible"><ellipse cx="7" cy="25" rx="6.5" ry="4.5" transform="rotate(-20 7 25)"/><path d="M12.6 24 V3 q 7 2 8.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+        <linearGradient id="topshine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="bannershade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#a86f3c"/></linearGradient>
+        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F59E0B" stop-opacity=".55"/><stop offset=".5" stop-color="#F59E0B" stop-opacity=".18"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+        <radialGradient id="screenglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".45"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="neonglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3fa4" stop-opacity=".55"/><stop offset="1" stop-color="#ff3fa4" stop-opacity="0"/></radialGradient>
+        <filter id="neonblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
         <clipPath id="screen-clip"><rect x="500" y="192" width="400" height="250" rx="3"/></clipPath>
-        <!-- Popo's blanket — Shaka's great-grandmother's. We have no photo yet: this is a warm Hawaiian-quilt / woven pattern drawn from his words.
-             REPLACE the inside of this symbol with the drawing from the real photo when it arrives (keep the id and the viewBox). -->
-        <pattern id="popo-weave" width="10" height="10" patternUnits="userSpaceOnUse">
-          <rect width="10" height="10" fill="#efe0c4"/>
-          <path d="M0 10 L10 0 M-2 2 L2 -2 M8 12 L12 8" stroke="#dcc9a6" stroke-width="1.2"/>
-          <path d="M0 0 L10 10" stroke="#e6d5b4" stroke-width=".8"/>
+        <!-- Popo's blanket — Shaka's great-grandmother's patchwork quilt. The weave below is the DRAWN fallback (from his words);
+             tools/build.py swaps it for the real texture photos/popo-blanket.webp when that file exists. -->
+        <pattern id="popo-weave" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect width="48" height="48" fill="#f06a2a"/>
+          <rect x="0" y="0" width="24" height="24" fill="#e9358f"/><rect x="24" y="24" width="24" height="24" fill="#2f6fd6"/>
+          <rect x="24" y="0" width="24" height="24" fill="#1f9d5a"/><rect x="0" y="24" width="24" height="24" fill="#f6d83b"/>
+          <path d="M0 24 H48 M24 0 V48" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          <circle cx="12" cy="12" r="3" fill="#fff" fill-opacity=".6"/><circle cx="36" cy="36" r="3" fill="#fff" fill-opacity=".5"/>
         </pattern>
-        <symbol id="popo-blanket" viewBox="0 0 240 200">
-          <!-- the fold lying on the desk -->
-          <path d="M8 6 Q120 -2 232 6 L240 42 Q120 50 0 42 Z" fill="url(#popo-weave)" stroke="#8a5a3a" stroke-width="1.5"/>
-          <path d="M0 14 Q120 6 240 14 L240 22 Q120 14 0 22 Z" fill="#a63d3f"/>
-          <path d="M0 28 Q120 20 240 28 L240 31 Q120 23 0 31 Z" fill="#2f6f73"/>
-          <!-- the flap hanging down the front -->
-          <path d="M18 42 L222 42 L224 176 Q200 170 176 182 Q152 194 128 182 Q104 170 80 182 Q56 194 32 182 Q24 178 16 180 Z" fill="url(#popo-weave)" stroke="#8a5a3a" stroke-width="1.5"/>
-          <path d="M18 56 L222 56 L222 70 L18 70 Z" fill="#a63d3f"/>
-          <path d="M18 74 L222 74 L222 78 L18 78 Z" fill="#2f6f73"/>
-          <path d="M18 150 L223 150 L223 164 L19 164 Z" fill="#a63d3f"/>
-          <path d="M18 144 L223 144 L223 147 L19 147 Z" fill="#d79a3b"/>
-          <!-- the quilt motif: an ulu (breadfruit) leaf echo, four-fold, as Hawaiian quilts carry -->
-          <g fill="#a63d3f" transform="translate(120 112)">
-            <path d="M0 -30 C 10 -22, 12 -12, 4 -4 C 12 -12, 22 -10, 30 0 C 22 10, 12 12, 4 4 C 12 12, 10 22, 0 30 C -10 22, -12 12, -4 4 C -12 12, -22 10, -30 0 C -22 -10, -12 -12, -4 -4 C -12 -12, -10 -22, 0 -30 Z"/>
-            <path d="M0 -24 L0 24 M-24 0 L24 0" stroke="#efe0c4" stroke-width="2" stroke-linecap="round"/>
-            <circle r="4" fill="#d79a3b"/>
-          </g>
-          <g fill="#2f6f73" opacity=".9">
-            <path d="M50 112 c 0 -10, 8 -14, 14 -10 c -6 2, -8 6, -8 12 z"/><path d="M190 112 c 0 -10, -8 -14, -14 -10 c 6 2, 8 6, 8 12 z"/>
-          </g>
-          <!-- fringe -->
-          <g stroke="#c9b48c" stroke-width="1.4" stroke-linecap="round">
-            <path d="M28 183 l-1 10 M44 186 l-1 10 M60 183 l-1 10 M76 184 l-1 10 M92 188 l-1 10 M108 185 l-1 10 M124 188 l-1 10 M140 185 l-1 10 M156 188 l-1 10 M172 184 l-1 10 M188 180 l-1 10 M204 176 l-1 10 M218 178 l-1 10"/>
-          </g>
-        </symbol>
+        <!--POPO-PATTERN-->
+        <path id="quilt-top" d="M400 500 L1000 500 L1020 575 L380 575 Z"/>
+        <path id="quilt-flap" d="M380 575 L1020 575 L1022 668 Q985 690 950 672 Q915 654 880 676 Q845 698 810 676 Q775 654 740 678 Q705 700 670 678 Q635 656 600 680 Q565 702 530 680 Q495 658 460 682 Q425 704 390 684 L380 684 Z"/>
+        <!-- a palm frond: the base at the origin, the tip to the right and up -->
+        <g id="frond" fill="none" stroke="#3f9a3a" stroke-linecap="round">
+          <path d="M0 0 Q100 -50 200 -40" stroke="#2f7d2d" stroke-width="3"/>
+          <path stroke-width="3.4" d="<!--FROND-->"/>
+        </g>
+        <!-- the clover friend's leaf: a heart with its point toward the centre of the head -->
+        <path id="leaf" d="M0 -62 C -17 -74, -19 -92, -8 -93 C -3 -93, -1 -90, 0 -87 C 1 -90, 3 -93, 8 -93 C 19 -92, 17 -74, 0 -62 Z"/>
       </defs>
 
-      <!-- the room: wall, warm lamp glow from the top-right, floor -->
-      <rect width="1400" height="620" fill="url(#wall)"/>
-      <circle cx="1180" cy="90" r="360" fill="url(#lamp)"/>
-      <path d="M0 150 H1400" stroke="#f3c48f" stroke-width="2" opacity=".7"/>
-      <!-- sunlight through a window, off to the right -->
-      <path d="M1400 60 L1060 620 L1400 620 Z" fill="#F59E0B" opacity=".10"/><path d="M1400 170 L1180 620 L1400 620 Z" fill="#FF4D2E" opacity=".06"/>
+      <!-- the room: grey curtains, warm lamp light from the top-right, a light tiled floor -->
+      <rect width="1400" height="620" fill="url(#curtain)"/>
+      <rect width="1400" height="620" fill="#f6b86a" opacity=".16"/>
+      <circle cx="1180" cy="80" r="440" fill="url(#lamp)"/>
       <rect y="620" width="1400" height="180" fill="url(#floor)"/>
-      <path d="M0 620 H1400" stroke="#b07a45" stroke-width="2"/><g stroke="#b9834c" stroke-width="1.5" opacity=".5"><path d="M0 680 H1400 M0 740 H1400"/></g>
+      <path d="M0 620 H1400" stroke="#bfb8ad" stroke-width="2"/>
+      <g stroke="#cfc8bc" stroke-width="1.4" opacity=".7"><path d="M0 680 H1400 M0 742 H1400 M60 620 L20 800 M240 620 L215 800 M420 620 L405 800 M600 620 L595 800 M800 620 L805 800 M980 620 L995 800 M1160 620 L1185 800 M1340 620 L1380 800"/></g>
+      <path d="M1400 620 L1050 800 L1400 800 Z" fill="#F59E0B" opacity=".12"/>
 
-      <!-- the rack with the mixer (left) -->
+      <!-- three tall banners on the curtain rail (the real ones hang behind the desk; only the word 4SEAS is lettered) -->
       <g>
-        <path d="M150 560 L350 560 L350 720 L150 720 Z" fill="#2a2320" stroke="#14100e" stroke-width="2"/>
-        <path d="M160 600 H340 M160 640 H340 M160 680 H340" stroke="#3c332e" stroke-width="2"/>
-        <g fill="#5fb3c6" opacity=".7"><circle cx="330" cy="612" r="3"/><circle cx="330" cy="652" r="3"/></g>
-        <path d="M130 480 L370 480 L380 560 L120 560 Z" fill="#34302f" stroke="#14100e" stroke-width="2.5"/>
-        <path d="M138 486 L362 486 L370 500 L130 500 Z" fill="#43403e"/>
-        <!-- knobs -->
-        <g fill="#1b1817" stroke="#7a736c" stroke-width="1.5"><circle cx="160" cy="493" r="5"/><circle cx="188" cy="493" r="5"/><circle cx="216" cy="493" r="5"/><circle cx="244" cy="493" r="5"/><circle cx="272" cy="493" r="5"/><circle cx="300" cy="493" r="5"/><circle cx="328" cy="493" r="5"/></g>
-        <!-- faders -->
-        <g stroke="#15120f" stroke-width="3"><path d="M160 510 v40 M188 510 v40 M216 510 v40 M244 510 v40 M272 510 v40 M300 510 v40 M328 510 v40"/></g>
-        <g fill="#d9d2c6" stroke="#15120f" stroke-width="1"><rect x="153" y="528" width="14" height="7" rx="1"/><rect x="181" y="518" width="14" height="7" rx="1"/><rect x="209" y="534" width="14" height="7" rx="1"/><rect x="237" y="522" width="14" height="7" rx="1"/><rect x="265" y="530" width="14" height="7" rx="1"/><rect x="293" y="516" width="14" height="7" rx="1"/><rect x="321" y="526" width="14" height="7" rx="1"/></g>
-        <!-- meter -->
-        <g><rect x="352" y="508" width="8" height="5" fill="#7ad38f" class="led"/><rect x="352" y="516" width="8" height="5" fill="#7ad38f"/><rect x="352" y="524" width="8" height="5" fill="#7ad38f"/><rect x="352" y="532" width="8" height="5" fill="#e8c476" class="led l2"/><rect x="352" y="540" width="8" height="5" fill="#f0a35e" opacity=".5"/></g>
+        <path d="M0 0 H1400" stroke="#8d8f96" stroke-width="6"/>
+        <!-- blue -->
+        <path d="M160 0 H430 V548 Q396 562 362 548 Q328 534 294 548 Q260 562 226 548 Q192 534 160 548 Z" fill="#2f8fd9"/>
+        <path d="M205 326 L395 312 L402 500 L212 512 Z" fill="#f6d83b"/>
+        <path d="M160 330 Q230 300 300 350 Q360 390 430 360 L430 420 Q360 450 300 405 Q230 360 160 395 Z" fill="#fff" opacity=".18"/>
+        <circle cx="240" cy="232" r="34" fill="#1f9d5a"/><circle cx="330" cy="232" r="34" fill="#1f9d5a"/><circle cx="240" cy="284" r="34" fill="#1f9d5a"/><circle cx="330" cy="284" r="34" fill="#1f9d5a"/>
+        <text x="295" y="168" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="60" fill="#fff" letter-spacing="2">4SEAS</text>
+        <path d="M160 0 H430 V548 Q396 562 362 548 Q328 534 294 548 Q260 562 226 548 Q192 534 160 548 Z" fill="url(#bannershade)"/>
+        <!-- yellow -->
+        <path d="M520 0 H880 V548 Q835 562 790 548 Q745 534 700 548 Q655 562 610 548 Q565 534 520 548 Z" fill="#f6d83b"/>
+        <path d="M548 40 L690 30 L700 150 L560 158 Z" fill="#f2588a"/><path d="M600 60 Q690 95 640 150 Q590 190 560 120 Z" fill="#2f8fd9"/>
+        <path d="M735 44 L865 44 L865 140 L735 140 Z" fill="#2f8fd9"/><path d="M760 70 Q810 40 845 90 Q860 130 800 130 Z" fill="#f2588a"/>
+        <path d="M520 520 L880 520 L880 548 Q835 562 790 548 Q745 534 700 548 Q655 562 610 548 Q565 534 520 548 Z" fill="#f2588a" opacity=".9"/>
+        <path d="M520 0 H880 V548 Q835 562 790 548 Q745 534 700 548 Q655 562 610 548 Q565 534 520 548 Z" fill="url(#bannershade)"/>
+        <!-- green -->
+        <path d="M970 0 H1240 V548 Q1206 562 1172 548 Q1138 534 1104 548 Q1070 562 1036 548 Q1002 534 970 548 Z" fill="#2e9b57"/>
+        <path d="M970 40 L1240 20 L1240 120 L970 150 Z" fill="#f2588a"/>
+        <g fill="#f6d83b"><ellipse cx="1060" cy="222" rx="18" ry="13" transform="rotate(-20 1060 222)"/><path d="M1076 218 V130 L1112 122 V210" fill="none" stroke="#f6d83b" stroke-width="10" stroke-linecap="round"/><ellipse cx="1098" cy="212" rx="18" ry="13" transform="rotate(-20 1098 212)"/></g>
+        <path d="M1130 260 L1226 260 L1226 400 L1130 400 Z" fill="#2f8fd9"/><circle cx="1178" cy="350" r="28" fill="#f2588a"/><circle cx="1178" cy="350" r="12" fill="#f6d83b"/><circle cx="1178" cy="290" r="13" fill="#f6d83b"/>
+        <path d="M970 0 H1240 V548 Q1206 562 1172 548 Q1138 534 1104 548 Q1070 562 1036 548 Q1002 534 970 548 Z" fill="url(#bannershade)"/>
+      </g>
+
+      <!-- the palm plant, to the left -->
+      <g>
+        <path d="M222 652 L296 652 L288 724 L230 724 Z" fill="#b35b3a"/><rect x="216" y="642" width="86" height="14" rx="3" fill="#c96d45"/>
+        <path d="M222 652 L240 652 L236 724 L230 724 Z" fill="#fff" opacity=".12"/>
+        <g transform="translate(259 644)">
+          <use href="#frond" transform="rotate(-150) scale(1.15)"/>
+          <use href="#frond" transform="rotate(-122) scale(1.35)"/>
+          <use href="#frond" transform="rotate(-96) scale(1.45)"/>
+          <use href="#frond" transform="rotate(-72) scale(1.35)"/>
+          <use href="#frond" transform="rotate(-48) scale(1.2)"/>
+          <use href="#frond" transform="rotate(-24) scale(1.0)"/>
+          <use href="#frond" transform="rotate(-170) scale(0.9)"/>
+          <use href="#frond" transform="rotate(-135) scale(1.05)"/>
+          <use href="#frond" transform="rotate(-84) scale(1.2)"/>
+          <use href="#frond" transform="rotate(-60) scale(1.1)"/>
+        </g>
       </g>
 
       <!-- the speaker on its stand (right) -->
       <g>
-        <rect x="1148" y="600" width="8" height="120" fill="#2a2320"/><path d="M1110 720 H1194" stroke="#2a2320" stroke-width="8" stroke-linecap="round"/>
-        <rect x="1080" y="400" width="150" height="200" rx="8" fill="#262120" stroke="#14100e" stroke-width="2.5"/>
-        <circle cx="1155" cy="525" r="48" fill="#171312" stroke="#3b332f" stroke-width="4"/><circle cx="1155" cy="525" r="18" fill="#2b2522"/>
-        <circle cx="1155" cy="440" r="16" fill="#171312" stroke="#3b332f" stroke-width="3"/>
-        <circle cx="1096" cy="590" r="3" fill="#7ad38f" class="led l2"/>
+        <rect x="1158" y="600" width="8" height="120" fill="#2a2320"/><path d="M1120 720 H1204" stroke="#2a2320" stroke-width="8" stroke-linecap="round"/>
+        <rect x="1090" y="400" width="150" height="200" rx="8" fill="#262120" stroke="#14100e" stroke-width="2.5"/>
+        <circle cx="1165" cy="525" r="48" fill="#171312" stroke="#3b332f" stroke-width="4"/><circle cx="1165" cy="525" r="18" fill="#2b2522"/>
+        <circle cx="1165" cy="440" r="16" fill="#171312" stroke="#3b332f" stroke-width="3"/>
+        <circle cx="1106" cy="590" r="3" fill="#7ad38f" class="led l2"/>
       </g>
 
-      <!-- the A/V desk -->
-      <path d="M400 500 L1000 500 L1020 575 L380 575 Z" fill="url(#wood)"/>
-      <path d="M380 575 L1020 575 L1020 605 L380 605 Z" fill="url(#woodfront)"/>
-      <g stroke="#8a6240" stroke-opacity=".45" stroke-width="1.5" fill="none"><path d="M440 520 Q700 512 960 522"/><path d="M420 545 Q700 536 985 548"/><path d="M405 562 Q700 556 1010 565"/></g>
-      <rect x="392" y="605" width="16" height="115" fill="#3a2517"/><rect x="992" y="605" width="16" height="115" fill="#3a2517"/>
-      <ellipse cx="700" cy="560" rx="330" ry="50" fill="url(#screenglow)"/>
+      <!-- the acoustic guitar on its stand (right) -->
+      <g>
+        <path d="M1212 720 L1250 640 M1290 720 L1250 640 M1250 640 V560" stroke="#2a2320" stroke-width="5" stroke-linecap="round"/>
+        <path d="M1250 622 C 1196 622, 1190 560, 1226 548 C 1206 530, 1218 486, 1250 486 C 1282 486, 1294 530, 1274 548 C 1310 560, 1304 622, 1250 622 Z" fill="url(#wood)" stroke="#5a3b24" stroke-width="2.5"/>
+        <circle cx="1250" cy="562" r="16" fill="#2b1a10"/><rect x="1234" y="590" width="32" height="7" rx="2" fill="#2b1a10"/>
+        <rect x="1244" y="380" width="12" height="110" fill="#5a3b24"/><path d="M1240 350 L1260 350 L1262 382 L1238 382 Z" fill="#3a2517"/>
+        <path d="M1247 384 V590 M1250 384 V590 M1253 384 V590" stroke="#e8e0cc" stroke-width=".8"/>
+      </g>
+
+      <!-- the microphone on its stand -->
+      <g>
+        <ellipse cx="1040" cy="604" rx="22" ry="6" fill="#1b1715"/>
+        <path d="M1040 604 V340" stroke="#2a2522" stroke-width="5" stroke-linecap="round"/>
+        <path d="M1040 340 L1086 300" stroke="#2a2522" stroke-width="5" stroke-linecap="round"/>
+        <g transform="rotate(-40 1090 296)"><rect x="1076" y="276" width="28" height="44" rx="12" fill="#3a3330" stroke="#15120f" stroke-width="2"/><path d="M1080 288 H1100 M1080 296 H1100 M1080 304 H1100" stroke="#15120f" stroke-width="1.5"/></g>
+      </g>
+
+      <!-- the desk: a purple cloth to the floor, Popo's quilt over the top and down the front -->
+      <path d="M372 575 L1028 575 L1032 738 L368 738 Z" fill="url(#purple)"/>
+      <g stroke="#3d2160" stroke-width="2" opacity=".5" fill="none"><path d="M430 580 L426 738 M560 580 L556 738 M700 580 L700 738 M840 580 L844 738 M970 580 L976 738"/></g>
+      <g class="popo" id="popo">
+        <use href="#quilt-top" fill="url(#popo-weave)" data-popo="fill"/>
+        <use href="#quilt-flap" fill="url(#popo-weave)" data-popo="fill"/>
+        <use href="#quilt-top" fill="url(#topshine)"/>
+        <use href="#quilt-flap" fill="url(#shade)"/>
+        <path d="M380 575 L1020 575" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+        <!-- the dark-pink binding along the hem -->
+        <path d="M1022 668 Q985 690 950 672 Q915 654 880 676 Q845 698 810 676 Q775 654 740 678 Q705 700 670 678 Q635 656 600 680 Q565 702 530 680 Q495 658 460 682 Q425 704 390 684" fill="none" stroke="#c2187a" stroke-width="7" stroke-linecap="round"/>
+        <!-- soft folds -->
+        <g stroke="#000" stroke-opacity=".10" stroke-width="3" fill="none" stroke-linecap="round"><path d="M470 578 Q476 630 466 676 M640 578 Q646 632 638 676 M820 578 Q812 630 822 672 M960 578 Q968 630 956 670"/></g>
+      </g>
+      <ellipse cx="700" cy="604" rx="300" ry="64" fill="url(#screenglow)"/>
 
       <!-- cables -->
       <g fill="none" stroke="#17120f" stroke-width="5" stroke-linecap="round">
-        <path d="M370 548 C 410 560, 440 585, 470 560 C 480 552, 470 548, 458 552"/>
-        <path d="M930 548 C 980 540, 1040 560, 1090 590"/>
+        <path d="M930 548 C 980 540, 1040 560, 1100 590"/>
         <path d="M560 578 C 540 640, 500 690, 530 700 C 560 710, 580 650, 610 580"/>
-        <path d="M985 440 C 1000 470, 1010 520, 996 578"/>
+        <path d="M1000 600 C 1030 650, 1080 700, 1140 710"/>
+        <path d="M1020 700 C 1100 740, 1200 730, 1260 716"/>
       </g>
-      <g fill="none" stroke="#5a4a3e" stroke-width="1.2" stroke-linecap="round" opacity=".6"><path d="M372 546 C 412 558, 442 583, 472 558"/><path d="M562 576 C 542 638, 502 688, 532 698"/></g>
+      <g fill="none" stroke="#5a4a3e" stroke-width="1.2" stroke-linecap="round" opacity=".6"><path d="M562 576 C 542 638, 502 688, 532 698"/></g>
 
-      <!-- the small menorah: the shamash (centre, raised) and the first light, on the right — the first night -->
-      <g transform="translate(438 0)">
-        <path d="M-22 575 L22 575 L14 562 L-14 562 Z" fill="#b8912f"/>
-        <rect x="-3" y="482" width="6" height="80" fill="#c9a03a"/>
-        <path d="M-34 482 H34" stroke="#c9a03a" stroke-width="5" stroke-linecap="round"/>
-        <path d="M-34 482 Q-34 466 -22 466 M-22 482 Q-22 468 -12 468 M12 482 Q12 468 22 468 M34 482 Q34 466 22 466" fill="none" stroke="#c9a03a" stroke-width="4" stroke-linecap="round"/>
-        <g fill="#c9a03a"><rect x="-37" y="458" width="7" height="8" rx="1"/><rect x="-25" y="460" width="7" height="8" rx="1"/><rect x="-15" y="460" width="7" height="8" rx="1"/><rect x="8" y="460" width="7" height="8" rx="1"/><rect x="18" y="460" width="7" height="8" rx="1"/><rect x="30" y="458" width="7" height="8" rx="1"/><rect x="-4" y="452" width="8" height="30" rx="1"/></g>
-        <!-- the shamash candle -->
-        <rect x="-2.5" y="426" width="5" height="26" fill="#f6ecd8"/>
-        <path class="flame" d="M0 412 C 4 418, 5 424, 0 428 C -5 424, -4 418, 0 412 Z" fill="url(#flameg)"/>
-        <!-- the first candle, on the right -->
-        <rect x="31.5" y="436" width="4.5" height="22" fill="#f6ecd8"/>
-        <path class="flame f2" d="M34 423 C 37.5 428, 38.5 433, 34 437 C 29.5 433, 30.5 428, 34 423 Z" fill="url(#flameg)"/>
+      <!-- the studio monitor, back-right on the desk -->
+      <g transform="translate(405 405)">
+        <rect width="80" height="96" rx="6" fill="#1b1b1e" stroke="#0a0a0c" stroke-width="2"/>
+        <circle cx="40" cy="62" r="24" fill="#2a2a2e" stroke="#3d3d44" stroke-width="3"/><circle cx="40" cy="62" r="9" fill="#17171a"/>
+        <circle cx="40" cy="22" r="9" fill="#2a2a2e" stroke="#3d3d44" stroke-width="2"/>
+        <circle cx="10" cy="88" r="2.5" fill="#7ad38f" class="led"/>
       </g>
 
-      <!-- Popo's blanket, folded over the desk's front-right corner -->
-      <use href="#popo-blanket" x="850" y="535" width="240" height="200"/>
+      <!-- the pink neon Ethereum diamond on the wall, beside the laptop -->
+      <g class="neon" transform="translate(955 356)">
+        <ellipse rx="52" ry="58" fill="url(#neonglow)"/>
+        <g fill="none" stroke="#ff3fa4" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke-width="9" opacity=".75" filter="url(#neonblur)"><path d="M0 -36 L28 10 L0 26 L-28 10 Z M-28 16 L0 32 L28 16 L0 52 Z M0 -36 V26 M0 32 V52"/></g>
+          <path stroke-width="3.5" d="M0 -36 L28 10 L0 26 L-28 10 Z M-28 16 L0 32 L28 16 L0 52 Z M0 -36 V26 M0 32 V52"/>
+          <path stroke-width="1.4" stroke="#fff" opacity=".8" d="M0 -36 L28 10 L0 26 L-28 10 Z M-28 16 L0 32 L28 16 L0 52 Z"/>
+        </g>
+      </g>
 
       <!-- the old MacBook: white polycarbonate, a little worn, open -->
       <g>
@@ -159,84 +208,136 @@
         <!-- the screen -->
         <rect x="500" y="192" width="400" height="250" rx="3" fill="#0b0a0d"/>
         <g class="slides" clip-path="url(#screen-clip)" id="slides">
-          <image class="slide" href="photos/shaka-uke-smile.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/shaka-live.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/cannes-shaka-drums.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/portrait-shaka.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/fox-mask-shaka.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/shaka-uke-hands.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
-          <image class="slide" href="photos/circle-shaka.webp" x="500" y="192" width="400" height="250" preserveAspectRatio="xMidYMid meet"/>
+          <!--SLIDES-->
         </g>
         <rect x="500" y="192" width="400" height="250" rx="3" fill="none" stroke="#2a2a2e" stroke-width="2"/>
         <!-- a small plumeria sticker on the palm rest (a drawing, not a logo) -->
         <g transform="translate(560 549)" fill="#f08ca8" stroke="#1a1408" stroke-width=".6"><ellipse cx="0" cy="-4" rx="2.2" ry="4"/><ellipse cx="0" cy="-4" rx="2.2" ry="4" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.2" ry="4" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.2" ry="4" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.2" ry="4" transform="rotate(288)"/><circle r="1.6" fill="#ffd23f"/></g>
       </g>
 
-      <!-- notes rising: from the speaker (desktop) and from the laptop (always in view) -->
-      <g class="notes"><use href="#note" class="note n1" x="1120" y="330" width="26" height="38" color="#FF4D2E" fill="#FF4D2E"/><use href="#note" class="note n2" x="1170" y="350" width="22" height="32" color="#009E8E" fill="#009E8E"/><use href="#note" class="note n3" x="930" y="120" width="24" height="34" color="#E93A8A" fill="#E93A8A"/><use href="#note" class="note n4" x="440" y="130" width="22" height="32" color="#0284C7" fill="#0284C7"/></g>
-      <!-- the microphone on its stand -->
+      <!-- the orange mixer, on the quilt at the desk's front-left corner -->
+      <g transform="translate(372 522)">
+        <path d="M0 0 L96 0 L104 48 L-8 48 Z" fill="#f0701c" stroke="#8a3f0c" stroke-width="2"/>
+        <path d="M0 0 L96 0 L98 10 L-2 10 Z" fill="#c9570f"/>
+        <g fill="#1b1817" stroke="#f9c7a2" stroke-width="1.2"><circle cx="12" cy="20" r="4"/><circle cx="30" cy="20" r="4"/><circle cx="48" cy="20" r="4"/><circle cx="66" cy="20" r="4"/><circle cx="84" cy="20" r="4"/></g>
+        <g stroke="#15120f" stroke-width="2.5"><path d="M10 30 V44 M29 30 V44 M48 30 V44 M67 30 V44 M86 30 V44"/></g>
+        <g fill="#f4f0e6" stroke="#15120f" stroke-width=".8"><rect x="5" y="36" width="10" height="5" rx="1"/><rect x="24" y="33" width="10" height="5" rx="1"/><rect x="43" y="38" width="10" height="5" rx="1"/><rect x="62" y="34" width="10" height="5" rx="1"/><rect x="81" y="37" width="10" height="5" rx="1"/></g>
+        <circle cx="96" cy="40" r="2.5" fill="#7ad38f" class="led l2"/>
+      </g>
+
+      <!-- the ukulele on its small stand, by the desk's left end -->
       <g>
-        <ellipse cx="985" cy="572" rx="22" ry="6" fill="#1b1715"/>
-        <path d="M985 572 V330" stroke="#2a2522" stroke-width="5" stroke-linecap="round"/>
-        <path d="M985 330 L925 292" stroke="#2a2522" stroke-width="5" stroke-linecap="round"/>
-        <g transform="rotate(32 920 288)"><rect x="906" y="268" width="28" height="44" rx="12" fill="#3a3330" stroke="#15120f" stroke-width="2"/><path d="M910 280 H930 M910 288 H930 M910 296 H930" stroke="#15120f" stroke-width="1.5"/></g>
+        <path d="M318 724 L344 690 M372 724 L344 690 M344 690 V670" stroke="#2a2320" stroke-width="4" stroke-linecap="round"/>
+        <path d="M350 702 C 318 702, 314 664, 334 656 C 320 646, 328 618, 350 618 C 372 618, 380 646, 366 656 C 386 664, 382 702, 350 702 Z" fill="url(#wood)" stroke="#5a3b24" stroke-width="2"/>
+        <circle cx="350" cy="664" r="9" fill="#2b1a10"/><rect x="340" y="684" width="20" height="5" rx="1.5" fill="#2b1a10"/>
+        <path d="M344 622 L322 560" stroke="#5a3b24" stroke-width="9" stroke-linecap="round"/><path d="M322 560 L314 538" stroke="#3a2517" stroke-width="12" stroke-linecap="round"/>
+        <path d="M347 640 L327 570 M350 640 L331 570" stroke="#e8e0cc" stroke-width=".7"/>
+      </g>
+
+      <!-- the clover friend: an original character, standing on the quilt in front of the monitor — mid-stride, one determined eyebrow -->
+      <g class="clover" id="clover" transform="translate(965 572) scale(1.5)">
+        <g class="clover-body">
+          <!-- legs and white shoes -->
+          <g fill="none" stroke="#006954" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 -26 L-13 -12 L-7 -3"/><path d="M5 -26 L13 -14 L18 -3"/></g>
+          <g fill="#fff" stroke="#006954" stroke-width="1.8"><ellipse cx="-8" cy="-1.5" rx="7.5" ry="3.6"/><ellipse cx="19" cy="-1.5" rx="7.5" ry="3.6"/></g>
+          <!-- arms and white gloves -->
+          <g fill="none" stroke="#006954" stroke-width="3.4" stroke-linecap="round"><path d="M-24 -56 L-33 -46"/><path d="M24 -58 L33 -72"/></g>
+          <g fill="#fff" stroke="#006954" stroke-width="1.8"><circle cx="-35" cy="-43.5" r="4.6"/><circle cx="35" cy="-75" r="4.6"/></g>
+          <!-- the four leaves -->
+          <g fill="#0e9a5c" stroke="#006954" stroke-width="2" stroke-linejoin="round" transform="translate(0 32)">
+            <use href="#leaf"/><use href="#leaf" transform="rotate(90 0 -58)"/><use href="#leaf" transform="rotate(180 0 -58)"/><use href="#leaf" transform="rotate(270 0 -58)"/>
+          </g>
+          <g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"><path d="M-10 -84 q 4 -5 9 -5 M-30 -48 q -1 -6 3 -9"/></g>
+          <!-- the round white face -->
+          <circle cy="-58" r="14.5" fill="#fff" stroke="#006954" stroke-width="2"/>
+          <g class="eyes">
+            <ellipse class="eye" cx="-5.5" cy="-60" rx="5" ry="6" fill="#fff" stroke="#006954" stroke-width="1.6"/>
+            <ellipse class="eye" cx="6" cy="-60" rx="5" ry="6" fill="#fff" stroke="#006954" stroke-width="1.6"/>
+            <circle class="eye" cx="-4.4" cy="-59" r="2.2" fill="#006954"/><circle class="eye" cx="7.2" cy="-59" r="2.2" fill="#006954"/>
+          </g>
+          <g fill="none" stroke="#006954" stroke-width="2.2" stroke-linecap="round"><path d="M-10.5 -69 L-3 -68"/><path class="brow" d="M1.5 -72.5 L11 -69.5"/></g>
+          <path d="M-3 -50 Q1.5 -46.5 6 -50" fill="none" stroke="#006954" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
       </g>
     </svg>
 
-    <!-- his heart and his signature, on the right -->
-    <div class="sign" aria-hidden="true">
-      <svg class="heart" viewBox="0 0 64 60"><defs><linearGradient id="heartg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08ca8"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs>
-        <path d="M32 56 C 14 42, 2 32, 3 19 C 4 9, 13 4, 21 6 C 26 7, 30 11, 32 15 C 34 11, 38 7, 43 6 C 51 4, 60 9, 61 19 C 62 32, 50 42, 32 56 Z" fill="url(#heartg)" stroke="#fff3d6" stroke-opacity=".5" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      <!--SIGNATURE-->
+    <!-- living light: warm lamp breath, the screen's glow on the quilt, a slow ambient colour tide, a few notes and sparkles — transform/opacity only, under every word -->
+    <div class="fx" aria-hidden="true">
+      <div class="amb amb-a"></div><div class="amb amb-b"></div>
+      <div class="glow glow-lamp"></div><div class="glow glow-screen"></div>
+      <svg class="mover m1" viewBox="0 0 22 32"><ellipse cx="7" cy="25" rx="6.5" ry="4.5" transform="rotate(-20 7 25)"/><path d="M12.6 24 V3 q 7 2 8.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="mover m2" viewBox="0 0 22 32"><ellipse cx="7" cy="25" rx="6.5" ry="4.5" transform="rotate(-20 7 25)"/><path d="M12.6 24 V3 q 7 2 8.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="mover m3" viewBox="0 0 22 32"><ellipse cx="7" cy="25" rx="6.5" ry="4.5" transform="rotate(-20 7 25)"/><path d="M12.6 24 V3 q 7 2 8.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="mover m4" viewBox="0 0 22 32"><ellipse cx="7" cy="25" rx="6.5" ry="4.5" transform="rotate(-20 7 25)"/><path d="M12.6 24 V3 q 7 2 8.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg class="mover s1" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z"/></svg>
+      <svg class="mover s2" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z"/></svg>
+      <svg class="mover s3" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z"/></svg>
+      <svg class="mover s4" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z"/></svg>
     </div>
 
-    <!-- the ʻohana's surf agent rides across every 36 s with his line -->
-    <div class="surfer" aria-hidden="true">
-      <div class="bob">
-        <div class="bubble">Give good vibes to Shaka so the wave keeps riding!</div>
-        <!--ROBOT-->
-        <svg class="wave" viewBox="0 0 260 60"><path d="M0 40 C 30 20, 60 20, 90 36 C 120 52, 150 52, 180 34 C 205 20, 235 22, 260 36 L260 60 L0 60 Z" fill="#5fb3c6" opacity=".85"/><path d="M0 40 C 30 20, 60 20, 90 36 C 120 52, 150 52, 180 34 C 205 20, 235 22, 260 36" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg>
-      </div>
-    </div>
+    <!-- the clover friend's word (HTML, so it is readable and translatable): a tap or focus on the clover shows it -->
+    <button class="clover-btn" id="clover-btn" type="button" aria-expanded="false" aria-controls="clover-cap" hidden><span class="vh">The clover friend — show its word</span></button>
+    <p class="clover-cap" id="clover-cap" hidden>4Seas · a part of Zuzalu · Chiang Mai</p>
 
-    <!-- the small QR, bottom-left -->
-    <div class="qr" id="qr">
-      <button class="x" id="qr-x" type="button" aria-label="Fold the QR code" aria-pressed="false">✕</button>
-      <div class="body">
-        <!--QR-->
-        <p class="cap">gift · any wallet · any token</p>
+    <!-- the overlay: his heart and signature (right), the surf agent, the small QR (bottom-left) — stays on every scene -->
+    <div class="overlay" id="overlay">
+      <div class="sign" aria-hidden="true">
+        <svg class="heart" viewBox="0 0 64 60"><defs><linearGradient id="heartg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08ca8"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs>
+          <path d="M32 56 C 14 42, 2 32, 3 19 C 4 9, 13 4, 21 6 C 26 7, 30 11, 32 15 C 34 11, 38 7, 43 6 C 51 4, 60 9, 61 19 C 62 32, 50 42, 32 56 Z" fill="url(#heartg)" stroke="#fff3d6" stroke-opacity=".5" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <!--SIGNATURE-->
+      </div>
+
+      <!-- the ʻohana's surf agent rides every 36 s with his line — on a track that starts right of the QR, so his line never slides under the code -->
+      <div class="ride" aria-hidden="true"><div class="surfer">
+        <div class="bob">
+          <div class="bubble">Give good vibes to Shaka so the wave keeps riding!</div>
+          <!--ROBOT-->
+          <svg class="wave" viewBox="0 0 260 60"><path d="M0 40 C 30 20, 60 20, 90 36 C 120 52, 150 52, 180 34 C 205 20, 235 22, 260 36 L260 60 L0 60 Z" fill="#5fb3c6" opacity=".85"/><path d="M0 40 C 30 20, 60 20, 90 36 C 120 52, 150 52, 180 34 C 205 20, 235 22, 260 36" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+      </div></div>
+
+      <!-- the small QR, bottom-left -->
+      <div class="qr" id="qr">
+        <button class="x" id="qr-x" type="button" aria-label="Fold the QR code" aria-pressed="false">✕</button>
+        <div class="body">
+          <!--QR-->
+          <p class="cap">gift · any wallet · any token</p>
+        </div>
       </div>
     </div>
+    <!-- the credit of the photo a scene shows (scenes send it as the qrscene:credit event); empty on the desk -->
+    <p class="scene-credit" id="scene-credit" hidden></p>
     <figcaption class="credit" id="credit" aria-live="off">
-      <span>📷 Shaka smiling, playing ukulele in purple light — from his own doors</span>
-      <span>📷 Shaka playing guitar and singing on the orchestra stage, under purple light — from his own doors</span>
-      <span>📷 Shaka barefoot on ukulele, jamming with a drummer amid cables and synths — from his own doors</span>
-      <span>📷 portrait — opensourceorchestra.org/learn/</span>
-      <span>📷 Shaka in a drawn fox mask — from his own doors</span>
-      <span>📷 hands on the ukulele fretboard, stage lights bokeh — from his own doors</span>
-      <span>📷 Shaka in the circle — opensourceorchestra.org/garden/circle/</span>
+      <!--CREDITS-->
     </figcaption>
   </figure>
-  <p id="scene-cap" class="small dim" style="margin:6px 2px 0">An old MacBook on the A/V desk, Popo's blanket over its corner, his photos on the screen (hover or focus to pause them). Scan the small code to gift the Bard from any wallet, in any token.</p>
+  <p id="scene-cap" class="small dim">The A/V desk at the jam: Popo's quilt, the mixer, an old MacBook with his photos (hover or focus to pause them), the clover friend. Scan the small code to gift the Bard from any wallet, in any token. Keys 1–6 or the frame's doors change the scene.</p>
 
   <section class="words" aria-labelledby="h1">
-    <h1 id="h1">Today is the first day of Hanukkah.</h1>
+    <h1 id="h1">Gift the Bard from any wallet.</h1>
     <p class="lead">We receive our gifts with an open heart and build toward a future abundant and giving for all.</p>
-    <p class="by">— Shaka Lei Kaumaka, 5 December 2026</p>
+    <p class="by">— Shaka Lei Kaumaka</p>
     <p class="actions">
       <a class="btn" href="https://ethereumbard.com/buskerbot/#give">🎁 Gift the Bard</a>
       <a class="btn btn--vibes" href="../#vibes">Send good vibes 💜</a>
     </p>
     <p class="small dim">Good vibes go to the stage: a letter, a voice note or a short video note, into Shaka's private inbox — nothing is published.</p>
-    <p><span class="machine">🤖 drawn by machines of the ʻohana — BuskerBot is a machine of the Open Source Orchestra ʻohana, and it holds nothing</span></p>
+    <!-- machine-words · ALTERNATIVE, for when the rail pays into BuskerBot's own wallet (swap the span's text, keep the id):
+    🤖 drawn by machines of the ʻohana — BuskerBot is a machine of the Open Source Orchestra ʻohana; it keeps the day's gifts only until it shares them out.
+    -->
+    <p><span class="machine" id="machine-words">🤖 drawn by machines of the ʻohana — BuskerBot is a machine of the Open Source Orchestra ʻohana, and it holds nothing</span></p>
   </section>
 
   <footer>
-    <p><strong>Gifts are gifts.</strong> The code and the button lead to the Bard's stage, where a gift goes from your wallet to his address, wallet to wallet. No token of ours, no promised return, nothing held by us.</p>
-    <p>Photos of Shaka are his own, already public on his own doors — <a href="photos/CREDITS.md">photos/CREDITS.md</a>. The signature is Shaka's own mark, used only as his signature (<a href="LicenseRef-Shaka-Signature.txt">LicenseRef-Shaka-Signature</a>). The surf agent is the ʻohana's — Built by Open Source Orchestra (GPL-3.0-or-later). The blanket is drawn from his words until the photo of the real one arrives.</p>
+    <!-- gift-words · ALTERNATIVE, for when the rail pays into BuskerBot's own wallet (swap the whole <p>, keep the id):
+    <p id="gift-words"><strong>Gifts are gifts.</strong> The code leads to the Bard's stage, where a gift goes from your wallet into BuskerBot's own wallet — it holds the day's gifts only until it pays them out, equally, to the day's artists. The books are public at <a href="/buskerbot/books/">/buskerbot/books/</a>. No token of ours, no promised return.</p>
+    -->
+    <p id="gift-words"><strong>Gifts are gifts.</strong> The code and the button lead to the Bard's stage, where a gift goes from your wallet to his address, wallet to wallet. No token of ours, no promised return, nothing held by us.</p>
+    <p>Photos of Shaka are his own, already public on his own doors — <a href="photos/CREDITS.md">photos/CREDITS.md</a>. <!--POPO-NOTE--> The signature is Shaka's own mark, used only as his signature (<a href="LicenseRef-Shaka-Signature.txt">LicenseRef-Shaka-Signature</a>). The surf agent is the ʻohana's — Built by Open Source Orchestra (GPL-3.0-or-later). The clover tips its leaves to 4Seas (<a href="https://4seas.xyz">4seas.xyz</a>) — our own drawing, not theirs.</p>
     <p>Words and drawings <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · the frame keeps its own licences (<a href="/buskerbot/vendor/frames/NOTICE">vendor/frames/NOTICE</a>). Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (<a href="https://opensourceorchestra.org">opensourceorchestra.org</a>).</p>
   </footer>
 </main>
+<!--POOL-->
 <script src="qr.js" defer></script>
 <script>
 // ʻŌlelo (lang.js) — the BUTTON LAW scar: only on screens ≥ 560 px, and only after the visitor's own touch (law L10: nothing connects before you act).
@@ -248,7 +349,7 @@
 })();
 </script>
 <!-- ohana:frame:start v0.1 -->
-<script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/shakaleikaumaka.com.json" defer></script>
+<script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/qr.json" defer></script>
 <!-- ohana:frame:end -->
 </body>
 </html>

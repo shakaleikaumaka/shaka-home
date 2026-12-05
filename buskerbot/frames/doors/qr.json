@@ -1,0 +1,115 @@
+{
+  "$schema": "https://frames.opensourceorchestra.org/schema/frame-0.1.json",
+  "frame": "osoframes/0.1",
+  "extends": "../../vendor/frames/frames/minimal.json",
+  "host": "shakaleikaumaka.com",
+  "id": "shakaleikaumaka-com-qr",
+  "name": "BuskerBot QR — the Ethereum Bard's screen",
+  "emoji": "🌺",
+  "accent": "#e8c476",
+  "credit": {
+    "add": [
+      "Shaka Lei Kaumaka"
+    ]
+  },
+  "license": {
+    "data": "CC-BY-SA-4.0"
+  },
+  "gift": {
+    "pool": "https://shakaleikaumaka.com/buskerbot/gift/"
+  },
+  "slots": {
+    "top-left": [
+      {
+        "kind": "tour",
+        "id": "ceremony",
+        "emoji": "🌺",
+        "label": "A walk around this door",
+        "pin": true,
+        "tip": "A short walk around this frame, one button at a time, in words."
+      }
+    ],
+    "left": [
+      {
+        "kind": "door",
+        "id": "home",
+        "emoji": "🏠",
+        "label": "Home",
+        "href": "/buskerbot/",
+        "tip": "Back to the front door of BuskerBot — the Ethereum Bard's stage.",
+        "anim": "bob"
+      }
+    ],
+    "bottom-left": [],
+    "bottom-right": [],
+    "right": [
+      {
+        "kind": "door",
+        "id": "scene-desk",
+        "emoji": "🖥",
+        "label": "Desk",
+        "href": "/buskerbot/qr/?scene=desk",
+        "tip": "The desk scene: the drawing of the A/V desk at the jam, the default.",
+        "anim": "bob"
+      },
+      {
+        "kind": "door",
+        "id": "scene-wormhole",
+        "emoji": "🌈",
+        "label": "Wormhole",
+        "href": "/buskerbot/qr/?scene=wormhole",
+        "tip": "The wormhole scene: a rainbow kaleidoscope journey behind the QR.",
+        "anim": "spin"
+      },
+      {
+        "kind": "door",
+        "id": "scene-nature",
+        "emoji": "🌍",
+        "label": "Nature",
+        "href": "/buskerbot/qr/?scene=nature",
+        "tip": "The nature scene: forests, oceans, mountains, beaches, jungles, valleys behind the QR.",
+        "anim": "sway"
+      },
+      {
+        "kind": "door",
+        "id": "scene-cosmos",
+        "emoji": "🌌",
+        "label": "Cosmos",
+        "href": "/buskerbot/qr/?scene=cosmos",
+        "tip": "The cosmos scene: a journey through space behind the QR.",
+        "anim": "pulse"
+      },
+      {
+        "kind": "door",
+        "id": "scene-photos",
+        "emoji": "📸",
+        "label": "Photos",
+        "href": "/buskerbot/qr/?scene=photos",
+        "tip": "The photos scene: Shaka's photos shuffling, full screen, behind the QR.",
+        "anim": "bob"
+      },
+      {
+        "kind": "door",
+        "id": "scene-title",
+        "emoji": "🔤",
+        "label": "Title",
+        "href": "/buskerbot/qr/?scene=title",
+        "tip": "The title scene: Shaka Lei Kaumaka, the AI ʻohana, the Open Source Orchestra — with the photos behind.",
+        "anim": "sway"
+      }
+    ],
+    "top-right": [
+      {
+        "kind": "door",
+        "id": "gift",
+        "emoji": "🌊",
+        "label": "Give",
+        "href": "https://shakaleikaumaka.com/buskerbot/gift/",
+        "pin": true,
+        "tip": "Ways to give to Shaka Lei Kaumaka — straight to their own wallet or page.",
+        "anim": "sway"
+      }
+    ],
+    "overlay": []
+  }
+}
