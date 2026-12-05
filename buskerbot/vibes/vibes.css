@@ -25,3 +25,5 @@ video.vibe-media { aspect-ratio: 4 / 3; }
 .vibe-rec-on { animation: vibe-pulse 1.2s ease-in-out infinite; }
 @keyframes vibe-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .vibe-rec-on { animation: none; } }
+/* 5 Dec 2026: the HTML hidden attribute always wins (a .will{display:grid} / .row{display:flex} showed an empty wallet panel before a wallet was picked) */
+[hidden] { display: none !important; }

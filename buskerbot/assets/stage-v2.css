@@ -229,3 +229,5 @@ footer p { margin: 0 0 .6em; }
   .rider-say { opacity: 1; }
   .wall-stage img:first-child { opacity: 1; }
 }
+/* 5 Dec 2026: the HTML hidden attribute always wins (a .will{display:grid} / .row{display:flex} showed an empty wallet panel before a wallet was picked) */
+[hidden] { display: none !important; }

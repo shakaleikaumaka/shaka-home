@@ -190,15 +190,19 @@ async function payEth() {
       say('🦄 asking Uniswap for the price — your wallet and Base\'s public RPC must agree…');
       const X = await import('../gift/swap/exact-out.mjs');
       const micro = BigInt(Math.round(chosen.usd * 1e6));
-      const sources = [X.providerSource(prov, 'your wallet'), X.browserRpcSource(BASE_RPC)];
+      // two sources that must agree: the giver's own wallet + Base's public RPC; a wallet that cannot answer read calls → two independent public RPCs instead
+      const pairs = [[X.providerSource(prov, 'your wallet'), X.browserRpcSource(BASE_RPC)], [X.browserRpcSource(BASE_RPC), X.browserRpcSource(LOGS_RPC)]];
       let best = null, lastErr = null;
-      for (const fee of [100, 500]) {   // the two deepest WETH/USDC pools on Base (0.01 % and 0.05 %): the cheaper agreed quote wins
-        try { const q = await X.quoteExactOutputSingle({ amountOut: micro, fee, sources }); if (!best || q.amountIn < best.amountIn) best = q; }
-        catch (e) { lastErr = e; if (e && e.code === 'quotes_disagree') throw new Error('your wallet and Base\'s public RPC disagree on the price — refused, nothing was sent'); }
+      for (const sources of pairs) {
+        for (const fee of [100, 500]) {   // the two deepest WETH/USDC pools on Base (0.01 % and 0.05 %): the cheaper agreed quote wins
+          try { const q = await X.quoteExactOutputSingle({ amountOut: micro, fee, sources }); if (!best || q.amountIn < best.amountIn) best = q; }
+          catch (e) { lastErr = e; if (e && e.code === 'quotes_disagree') throw new Error(`${sources[0].name} and ${sources[1].name} disagree on the price — refused, nothing was sent`); }
+        }
+        if (best) break;
       }
       if (!best) throw new Error('no Uniswap price could be agreed right now (' + String((lastErr && lastErr.code) || 'no answer') + ') — nothing was sent');
       const tx = X.buildEthGiftExactOut({ usdcOut: micro, quote: best, payee: PAY.evm });
-      const bal = BigInt(await prov.request({ method: 'eth_getBalance', params: [ethAccount, 'latest'] }));
+      let bal; try { bal = BigInt(await prov.request({ method: 'eth_getBalance', params: [ethAccount, 'latest'] })); } catch { bal = BigInt(await rpc('eth_getBalance', [ethAccount, 'latest'])); }
       if (bal < tx.amountInMax) { say(`⚠️ this wallet holds ${fmtEth(bal)} ETH on Base; this gift needs up to ${fmtEth(tx.amountInMax)} ETH plus a little gas — nothing was sent`); ethAccount = null; return; }
       ethTx = tx;
       const ul = $('eth-preview'); ul.textContent = '';
