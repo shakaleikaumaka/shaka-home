@@ -4,7 +4,7 @@
 // Ken Burns drift (transform ≤ 4 %), a small credit line bottom-right (kept out of the 180 px QR safe box), pauses while hovered
 // (only on devices that really hover — a tap on a phone never freezes it), while focused, or when the tab is hidden.
 // opts.photos = [{ src, credit, who, fit? }] (the page's consented pool, photos/pool.json). A bare file name ("x.webp") lives in
-// opts.photosBase (default "photos/"); a src with a path is relative to the page. Empty → the 7 photos already on the page.
+// opts.photosBase (default "photos/"); a src with a path is relative to the page. Empty → the 6 photos already on the page.
 // who:"ohana" (the ʻohana's drawings, square on cream) → object-fit:contain on that cream, never cropped; photos → cover. fit overrides.
 // Credit shown = the attribution (the part after the last " — "), with the subject first when it is short; every change also fires
 // a `qrscene:credit` CustomEvent on window ({ text, full, src }) so the page can show it elsewhere; opts.credit === false hides mine.
@@ -13,7 +13,7 @@
 // Built by Open Source Orchestra: Shaka Lei Kaumaka & the AI ʻohana (machines wrote this).
 (function (w) {
   'use strict';
-  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'fox-mask-shaka', 'shaka-uke-hands', 'circle-shaka']
+  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
     .map(function (n) { return { src: n + '.webp', credit: 'Shaka Lei Kaumaka, from his own pages', who: 'shaka' }; });
   var CADENCE = 2200, FADE = 700, REDUCED_CADENCE = 5000, KB = 0.04, CREAM = '#F8EFE2';   // ms, ms, ms, max Ken Burns scale delta (4 %)
   var CSS = '.qrs-ph{position:absolute;inset:0;overflow:hidden;background:#14213D;pointer-events:none}' +
@@ -49,7 +49,7 @@
   function fitOf(p) { return p.fit === 'contain' || (p.fit !== 'cover' && p.who === 'ohana'); }
   // a photo with words burned into its bottom edge (they would sit under the QR = covered words): its box reaches below the screen
   // so the bottom `crop` fraction is never shown (≥ 4 % margin for the drift). pool item `crop:{bottom:f}` wins over this small table.
-  var CROP_BOTTOM = { 'fox-mask-shaka.webp': 0.18 };   // "🦊🙏 Manifestation prayer · shakaleikaumaka.com/metamask" at 89–97 % of its height
+  var CROP_BOTTOM = {};   // file name → bottom fraction to keep off-screen, e.g. { 'x.webp': 0.18 } (none in today's pool)
   function cropOf(p) { var c = p.crop && +p.crop.bottom; if (!(c > 0)) c = CROP_BOTTOM[String(p.src).split('/').pop()] || 0; return Math.min(0.4, c); }
   function place(img, p) {
     var c = cropOf(p);

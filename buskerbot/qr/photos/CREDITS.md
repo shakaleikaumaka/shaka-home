@@ -8,16 +8,15 @@ CONSENT rule of the screen's brief: photos only from (a) Shaka's own public page
 
 ## `shaka` — photos already public on Shaka Lei Kaumaka's own doors (his consent: his own pages)
 
-The seven staged for this page earlier on 5 December 2026 (unchanged; their full source rows are in `lanes/inbox/shaka-photos/CREDITS.md`)
+Six photos staged for this page earlier on 5 December 2026 (their full source rows are in `lanes/inbox/shaka-photos/CREDITS.md`)
 plus one more framing found on his home page. Source pages name no photographer for these, so none is claimed.
 
 | file | what the source page says (alt text) | source | licence / consent |
 |---|---|---|---|
 | `shaka-uke-smile.webp` | Shaka smiling, playing ukulele in purple light | shakaleikaumaka.com (`assets/shaka-uke-smile.jpg`) | his own page, his own photo |
-| `shaka-live.webp` | Shaka playing guitar and singing with joy on an orchestra stage, wearing a drawn fox mask | shakaleikaumaka.com (`assets/shaka-live.jpg`) | his own page |
+| `shaka-live.webp` | Shaka playing guitar and singing with joy on an orchestra stage, in purple light | shakaleikaumaka.com (`assets/shaka-live.jpg`) | his own page |
 | `cannes-shaka-drums.webp` | Shaka barefoot on ukulele, jamming with a drummer amid a sea of cables and synths | shakaleikaumaka.com (`assets/cannes-shaka-drums.jpg`) | his own page |
 | `portrait-shaka.webp` | portrait | opensourceorchestra.org/learn/ | his own page |
-| `fox-mask-shaka.webp` | Shaka in a drawn fox mask | shakaleikaumaka.com/metamask/ (`fox-mask-shaka.jpg`) | his own page |
 | `shaka-uke-hands.webp` | Close-up of hands on the ukulele fretboard, stage lights bokeh | shakaleikaumaka.com (`assets/shaka-uke-hands.jpg`) | his own page |
 | `circle-shaka.webp` | Shaka in the circle | opensourceorchestra.org/garden/circle/ | his own page |
 | `shaka-sing-og.webp` | (the site's own share card: Shaka singing with the guitar under purple light — a close crop of the `shaka-live` photo, 1200 × 630) | shakaleikaumaka.com (`assets/og-card.jpg`, sha256 `12d006f9…548f1`, mirror commit `cb24de9` of 24 Nov 2026) | his own page; only Shaka in frame |

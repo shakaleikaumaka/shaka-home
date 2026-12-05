@@ -14,7 +14,7 @@
   'use strict';
   var TITLES = ['Shaka Lei Kaumaka', 'the AI ʻohana', 'Open Source Orchestra'], WHO = ['shaka', 'ohana', 'orchestra'];
   var TITLE_MS = 2600, FADE = 700, REDUCED_TITLE_MS = 5200, DIM = 0.45, SAFE_BOTTOM = 200, CREAM = '#F8EFE2';
-  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'fox-mask-shaka', 'shaka-uke-hands', 'circle-shaka']
+  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
     .map(function (n) { return { src: n + '.webp', credit: 'Shaka Lei Kaumaka, from his own pages', who: 'shaka' }; });
   var CSS = '@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/bricolage-grotesque-latin.woff2") format("woff2")}' +
     '@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2")}' +
@@ -57,7 +57,7 @@
   function fitOf(p) { return p.fit === 'contain' || (p.fit !== 'cover' && p.who === 'ohana'); }
   // a photo with words burned into its bottom edge (they would sit under the QR = covered words): its box reaches below the screen
   // so the bottom `crop` fraction is never shown (≥ 4 % margin for the drift). pool item `crop:{bottom:f}` wins over this small table.
-  var CROP_BOTTOM = { 'fox-mask-shaka.webp': 0.18 };   // "🦊🙏 Manifestation prayer · shakaleikaumaka.com/metamask" at 89–97 % of its height
+  var CROP_BOTTOM = {};   // file name → bottom fraction to keep off-screen, e.g. { 'x.webp': 0.18 } (none in today's pool)
   function cropOf(p) { var c = p.crop && +p.crop.bottom; if (!(c > 0)) c = CROP_BOTTOM[String(p.src).split('/').pop()] || 0; return Math.min(0.4, c); }
   function place(img, p) {
     var c = cropOf(p);
