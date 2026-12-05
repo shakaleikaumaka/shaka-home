@@ -10,14 +10,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BuskerBot — the Ethereum Bard's stage</title>
-<meta name="description" content="Shaka Lei Kaumaka, the Ethereum Bard, busks. BuskerBot, a machine of the Open Source Orchestra ʻohana, takes the menu: song request, dedication, chord lesson — gifts in USDC on Base from any wallet, wallet to wallet, every gift a public line.">
+<meta name="description" content="Shaka Lei Kaumaka, the Ethereum Bard, busks. BuskerBot, a machine of the Open Source Orchestra ʻohana, takes the menu: song request, dedication, chord lesson — gifts in USDC on Base from any wallet into BuskerBot's own wallet, split equally among the day's artists, every gift a public line.">
 <meta name="theme-color" content="#FFF6E9">
 <link rel="stylesheet" href="assets/stage-v2.css?v=20261205-shuffle24">
 <link rel="stylesheet" href="vibes/vibes.css?v=0.1.0">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 </head>
 <body>
-<main>
+<main data-payee="busker"><!-- the door's payee: busker = BuskerBot's own wallet (Shaka, 5 Dec 2026 21:10 BKK); osoartist = osoartist.eth. The table is prices.json "payees". -->
   <header class="top">
     <div class="brand">🏄 <em>BuskerBot</em> · the Ethereum Bard's stage</div>
     <span class="live" title="live when Shaka plays; the page itself is always open"><i aria-hidden="true"></i> LIVE · when Shaka plays</span>
@@ -129,9 +129,9 @@
     </div>
     <div class="hero-copy">
       <h1 id="h1">The Steward is busking</h1>
-      <p class="lead">Playing along while <strong>Shaka</strong> plays — gift a <strong>song request</strong> or a <strong>dedication</strong>. Any wallet, wallet to wallet, every gift a public line.</p>
+      <p class="lead">Playing along while <strong>Shaka</strong> plays — gift a <strong>song request</strong> or a <strong>dedication</strong>. Any wallet; every gift lands in BuskerBot's own wallet and is split <strong>equally among today's artists</strong> — every gift a public line.</p>
       <p class="cta"><a class="btn" href="#give">🎁 Gift the music</a> <a class="btn btn--vibes" href="#vibes">💜 Send Shaka good vibes</a> <a class="btn btn--ghost" href="#flow">See where a gift goes ↓</a></p>
-      <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana — it says so, and it holds nothing.</span></p>
+      <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana — it says so. Tonight it has its own wallet: it holds the day's gifts only until it pays them out, equally, to the day's artists by the day's rule; the books are public at <a href="books/">/buskerbot/books/</a>.</span></p>
       <p class="small dim">● LIVE means: live when Shaka plays; the page itself is always open.</p>
       <p class="rider-say" aria-live="off">🏄 “Give good vibes to Shaka so the wave keeps riding!”</p>
     </div>
@@ -159,8 +159,8 @@
   <div id="menu"></div>
   <section class="menu card-box" id="give" aria-labelledby="h-menu">
     <h2 id="h-menu">Gift the music 🎁</h2>
-    <p class="dim">Any token, any amount. Three things the Bard does for a gift — tap one; the gift card opens right here. Prices are in USDC on Base and live in one file, <a class="mono" href="prices.json">prices.json</a>.</p>
-    <p class="tokens" aria-label="tokens"><span class="chip">ETH</span><span class="chip">USDC</span><span class="chip">DAI</span><span class="chip">HBAR</span><span class="chip">…any token</span><span class="small dim">— the card below quotes USDC on Base today; the kit's swap route (<a href="gift/">gift/</a>) takes the rest, built for your wallet to sign.</span></p>
+    <p class="dim">Any amount. Three things the Bard does for a gift — tap one; the gift card opens right here. Prices are in USDC on Base and live in one file, <a class="mono" href="prices.json">prices.json</a>. Gifts go into <b>BuskerBot's own wallet</b> and are split equally among the day's artists.</p>
+    <p class="tokens" aria-label="tokens"><span class="chip">USDC on Base</span><span class="chip">ETH on Base → USDC via Uniswap</span><span class="small dim">— USDC or ETH on Base tonight (ETH: Uniswap swaps just enough of it into exactly the price in USDC, inside your own transaction); other tokens and networks soon. Your wallet signs; BuskerBot's wallet receives.</span></p>
     <p id="menu-say" class="small dim" aria-live="polite"></p>
     <ul class="cards" id="cards" aria-label="menu"></ul>
     <div class="custom" id="custom" hidden>
@@ -178,7 +178,7 @@
       <div class="pickwrap" id="pick"></div>
       <div id="will" class="will" hidden>
         <div class="friend-big"><div id="friend-cell"></div><span id="friend-name"></span></div>
-        <div>
+        <div style="min-width:0;overflow-wrap:anywhere"><!-- a grid item may not grow past the card: long addresses wrap (NO COVERED TEXT at 390) -->
           <h3>What your wallet will say</h3>
           <ol>
             <li><b id="w-wallet"></b> asks to connect this page (one account, read only).</li>
@@ -188,6 +188,11 @@
           <div class="row"><button class="btn" id="go" type="button">Gift</button><button class="btn btn--ghost" id="back" type="button">another wallet</button></div>
           <p class="say" id="say" aria-live="polite"></p>
           <div id="plain" hidden class="row"><button class="btn btn--ghost" id="plain-go" type="button">Send as a plain transfer instead</button><span class="small dim">works with every wallet; you pay Base gas (a fraction of a cent)</span></div>
+          <div id="eth-wrap" class="ethpay">
+            <p class="small dim"><b>No USDC? Pay with ETH on Base.</b> Uniswap swaps just enough of your ETH for exactly the price in USDC, paid straight into <span data-payee-name>BuskerBot's own wallet</span> inside your own transaction; every bit of ETH not needed comes back to you in the same transaction. You pay Base gas (a fraction of a cent). The first tap only asks for a price and shows what your wallet will be asked.</p>
+            <div class="row"><button class="btn btn--ghost" id="eth-go" type="button">Pay with ETH instead</button></div>
+            <ul class="small" id="eth-preview" hidden></ul>
+          </div>
         </div>
       </div>
       <div id="teach" hidden style="position:relative;margin-top:14px"><button class="x" id="teach-x" type="button" aria-label="close" title="close">✕</button>
@@ -195,7 +200,7 @@
         <div><h3>No wallet yet? Enjoy the song.</h3><p>A wallet is a key you hold yourself — no company, no account, no permission. Rabby, Rainbow, Coinbase Wallet, MetaMask, OKX and many more are free; pick any, every one is equal here. Come back with it and the hat is still out.</p><p class="small dim">The kit's lessons travel with every friend in <a href="gift/friends/src/lessons.json" class="mono">gift/friends/src/lessons.json</a>.</p></div></div>
       </div>
       <div id="mine-wrap" hidden><h3>Your gifts, as public lines</h3><ul class="lines" id="mine"></ul></div>
-      <p class="small dim">Any other token? The kit's own card quotes a swap to USDC through Uniswap and builds the transaction <em>for your wallet to sign</em> — your own transaction, nothing of ours in between. It opens on <a href="gift/">gift/</a> once Shaka has signed the kit's five-line wallet statement; until then that page says "awaiting the owner's wallet", honestly.</p>
+      <p class="small dim">Where it goes: into <span data-payee-name>BuskerBot's own wallet</span> (<span class="mono" style="overflow-wrap:anywhere" data-payee-addr>see prices.json</span>) on Base. BuskerBot holds the day's gifts only until it pays them out, equally, to the day's artists who played at least 36.9 minutes and said yes to their name — the rule, the totals and every payout are public at <a href="books/">/buskerbot/books/</a>. USDC on Base tonight; other networks soon.</p>
     </section>
   </section>
 
@@ -212,15 +217,16 @@
       <div class="n"><small>🎶 Named artists · 0.01 %</small><b>$<span id="g-n">0.00</span></b><small>to the artists a song names — the ʻohana's rule, not a rounding remainder</small></div>
     </div>
     <p class="small dim" style="margin-top:12px">MuShaKa's plan reads "the 0.01 % rounding remainder stays in the agent's pot"; the ʻohana's canon gives that 0.01 % to named artists, so this page shows the canon. Cents are rounded to the nearest; a real gift is booked by the Reserve, not by this slider.</p>
+    <p class="small dim"><b>Tonight on this stage the rule is simpler:</b> every gift lands in BuskerBot's own wallet and is split <b>equally</b> among the day's artists (books at <a href="books/">/buskerbot/books/</a>). The slider shows the ʻohana's canon for its other doors.</p>
   </section>
 
   <section class="flow" id="flow" aria-labelledby="h-flow">
     <h2 id="h-flow">See where a gift goes</h2>
     <p class="dim">Five steps. Each one carries its own status — a status never says more than its proof.</p>
     <ol class="steps">
-      <li><span class="em">💝</span><b>Fan gifts</b><span class="small">Any wallet, from this page — USDC on Base, wallet to wallet, to osoartist.eth.</span><br><span class="st ok">live on this page</span></li>
-      <li><span class="em">🦄</span><b>Uniswap swaps</b><span class="small">Any other token → USDC, quoted by the kit and built for the <em>giver's</em> wallet to sign.</span><br><span class="st wip">in the kit (gift/) · opens after Shaka signs</span></li>
-      <li><span class="em">⚖️</span><b>The split</b><span class="small">96.3 % artist · 3.69 % steward · 0.01 % named artists — booked by the ʻohana's Reserve.</span><br><span class="st wip">Reserve in the kit · not wired to this page yet</span></li>
+      <li><span class="em">💝</span><b>Fan gifts</b><span class="small">Any wallet, from this page — USDC on Base, from your wallet into BuskerBot's own wallet.</span><br><span class="st ok">live on this page</span></li>
+      <li><span class="em">🦄</span><b>Uniswap swaps</b><span class="small">Pay with ETH: Uniswap swaps just enough of it into exactly the price in USDC, paid into BuskerBot's wallet inside the giver's own transaction — built on this page for the giver's wallet to sign; other tokens soon.</span><br><span class="st ok">live on this page · ETH on Base</span></li>
+      <li><span class="em">⚖️</span><b>The split</b><span class="small">Tonight: equal shares among the day's artists (≥ 36.9 min on stage and a yes to their name), paid by BuskerBot in USDC on Base; the ʻohana's canon 96.3 / 3.69 / 0.01 stays for its other doors.</span><br><span class="st wip">the books: <a href="books/">/buskerbot/books/</a></span></li>
       <li><span class="em">🧾</span><b>Hedera books</b><span class="small">One line per receipt on the ʻohana's Hedera testnet topic — read it on <a href="https://hashscan.io/testnet/topic/0.0.11738114" rel="noopener">HashScan, topic 0.0.11738114</a>.</span><br><span class="st ok">testnet topic live · counted below</span></li>
       <li><span class="em">📦</span><b>The capsule</b><span class="small">What the steward remembers — sealed by Artist Choice, public or private.</span><br><span class="st wip">in the kit · not on this page yet</span></li>
     </ol>
@@ -232,7 +238,7 @@
     <p><button class="btn btn--teal" id="count" type="button">Count the gifts</button> <span id="count-say" class="small dim" aria-live="polite"></span></p>
     <div class="stats">
       <div class="stat"><div class="n" id="h-n">—</div><div class="l" id="h-l">lines on the ʻohana's Hedera testnet topic 0.0.11738114</div><ul class="lines" id="h-lines"></ul></div>
-      <div class="stat"><div class="n" id="b-n">—</div><div class="l" id="b-l">USDC gifts on Base to osoartist.eth, read from the chain</div><ul class="lines" id="b-lines"></ul></div>
+      <div class="stat"><div class="n" id="b-n">—</div><div class="l" id="b-l">USDC gifts on Base to BuskerBot's own wallet, read from the chain</div><ul class="lines" id="b-lines"></ul></div>
     </div>
     <p class="small dim">Ledger line shape: <span class="mono">ohatag/0.1 &lt;kind&gt; sha256:&lt;64 hex&gt;</span> — ≤ 128 bytes, readable on HashScan without our software. A gift line uses kind <span class="mono">gift</span> over the hash of its ledger row.</p>
   </section>
@@ -282,14 +288,14 @@
 </section>
 
   <footer>
-    <p><strong>Gifts are gifts.</strong> No token of ours, no promised return, nothing held by us: USDC goes from your wallet to the Bard's address, 0x25965899f4600b3AA5362ee4f34be95E5E62c934 (osoartist.eth), the ʻohana's one address for every gift and the steward's share today.</p>
+    <p><strong>Gifts are gifts.</strong> No token of ours, no promised return. On this stage USDC goes from your wallet into BuskerBot's own wallet, <span class="mono" style="overflow-wrap:anywhere" data-payee-addr>0x508b5a898d631247c7305d192a06019550b21947</span> — it holds the day's gifts only until it pays them out, equally, to the day's artists by the day's rule; the books are public at <a href="books/">/buskerbot/books/</a>. Every other ʻohana door still gives to osoartist.eth (<span class="mono" style="overflow-wrap:anywhere">0x25965899f4600b3AA5362ee4f34be95E5E62c934</span>) directly.</p>
     <p>🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana. The wallet friends and the steward are drawings made by machines of the ʻohana — independent characters, not any wallet's logo or mascot (<a href="gift/friends/NOTICE">NOTICE</a>).</p>
     <p>design: MuShaKa 🎼 (approved by Shaka 1 Dec 2026) · build: the ʻohana. Words and drawings <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · fonts Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono under the <a href="fonts/NOTICE">SIL Open Font License 1.1</a> · the frame keeps its own licences (<a href="vendor/frames/NOTICE">vendor/frames/NOTICE</a>, <a href="NOTICE-ohana-sanctuary">NOTICE-ohana-sanctuary</a>). Built with the ʻOhana Sanctuary door kit; the previous page is <a href="index.v1.html">index.v1.html</a>.</p>
     <p>Something here should not be here? Write to <a href="mailto:contribute@opensourceorchestra.org">contribute@opensourceorchestra.org</a> — we take it down the same day. Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (<a href="https://opensourceorchestra.org">opensourceorchestra.org</a>).</p>
   </footer>
 </main>
 <script src="assets/owh.js" defer></script>
-<script type="module" src="assets/stage.js"></script>
+<script type="module" src="assets/stage.js?v=20261205-busker"></script>
 <script type="module" src="assets/stage-v2.js"></script>
 <script src="vibes/vibes.js?v=0.1.0" defer></script>
 <script>
