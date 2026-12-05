@@ -1,66 +1,165 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- SPDX-FileCopyrightText: 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana -->
-<!-- BuskerBot — the Ethereum Bard's stage · shakaleikaumaka.com/buskerbot (ethereumbard.com/buskerbot redirects here).
-     Generated with the ʻOhana Sanctuary door kit (`ohana init` + `ohana gift config`) and shaped into one page by machines of the
-     Open Source Orchestra ʻohana, 5 Dec 2026. Words CC BY-SA 4.0 · code GPL-3.0-or-later · the vendored frame keeps its own licences.
-     Prices live in prices.json — the one file to edit. -->
+<!-- BuskerBot v2 — the Ethereum Bard's stage · shakaleikaumaka.com/buskerbot (ethereumbard.com/buskerbot redirects here).
+     Design: MuShaKa 🎼 (approved by Shaka 1 Dec 2026) · build: the ʻohana (machines of the Open Source Orchestra ʻohana), 5 Dec 2026.
+     Words and drawings CC BY-SA 4.0 · code GPL-3.0-or-later · fonts SIL OFL 1.1 (fonts/) · the vendored frame keeps its own licences.
+     The previous page is index.v1.html. Prices live in prices.json — the one file to edit. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BuskerBot — the Ethereum Bard's stage</title>
 <meta name="description" content="Shaka Lei Kaumaka, the Ethereum Bard, busks. BuskerBot, a machine of the Open Source Orchestra ʻohana, takes the menu: song request, dedication, chord lesson — gifts in USDC on Base from any wallet, wallet to wallet, every gift a public line.">
-<meta name="theme-color" content="#14110f">
-<link rel="stylesheet" href="assets/stage.css">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="stylesheet" href="assets/stage-v2.css">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 </head>
 <body>
 <main>
+  <header class="top">
+    <div class="brand">🏄 <em>BuskerBot</em> · the Ethereum Bard's stage</div>
+    <span class="live" title="live when Shaka plays; the page itself is always open"><i aria-hidden="true"></i> LIVE · when Shaka plays</span>
+  </header>
+
   <section class="hero" aria-labelledby="h1">
-    <svg viewBox="0 0 640 360" role="img" aria-label="A drawing: the Ethereum Bard busks with an ukulele under a lamp; BuskerBot, a small round machine, holds the menu board; an upturned hat waits for gifts. Drawn by machines of the ʻohana.">
-      <defs>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2b22"/><stop offset="1" stop-color="#1a130f"/></linearGradient>
-        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
-      </defs>
-      <!-- stars -->
-      <g fill="#fff3d6" opacity=".8"><circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="70" r="1.2"/><circle cx="520" cy="50" r="1.5"/><circle cx="590" cy="110" r="1.1"/><circle cx="430" cy="30" r="1.3"/><circle cx="250" cy="25" r="1"/></g>
-      <!-- lamp -->
-      <rect x="486" y="60" width="6" height="200" fill="#4a3d33"/><circle cx="489" cy="58" r="16" fill="#ffe08a"/><circle cx="489" cy="140" r="130" fill="url(#lamp)"/>
-      <!-- floor -->
-      <rect x="0" y="258" width="640" height="102" fill="url(#floor)"/><path d="M0 258 H640" stroke="#6b5541" stroke-width="2"/>
-      <!-- the Bard: head, body, ukulele — a silhouette with a lei, swaying -->
-      <g class="sway" fill="#2b2320" stroke="#e8c476" stroke-width="2.5" stroke-linejoin="round">
-        <circle cx="300" cy="118" r="26"/>
-        <path d="M300 144 C 268 150, 254 180, 256 258 H 344 C 346 180, 332 150, 300 144 Z"/>
-        <path d="M262 170 c 10 14, 66 14, 76 0" fill="none" stroke="#f08ca8" stroke-width="5" stroke-linecap="round"/>
-        <g transform="rotate(-28 300 205)"><ellipse cx="300" cy="212" rx="30" ry="22" fill="#8a5a2b" stroke="#e8c476"/><circle cx="300" cy="212" r="7" fill="#1a130f"/><rect x="326" y="208" width="54" height="8" rx="3" fill="#8a5a2b"/><path d="M330 210 h44 M330 214 h44" stroke="#f7efe2" stroke-width=".8"/></g>
-        <path d="M262 180 q -14 30 10 44 M338 180 q 10 20 -8 34" fill="none" stroke-linecap="round"/>
-      </g>
-      <!-- notes -->
-      <g fill="#e8c476" font-size="26" font-family="serif"><text class="note" x="372" y="130">♪</text><text class="note" x="400" y="150">♫</text><text class="note" x="350" y="110">♪</text></g>
-      <!-- the hat with gifts -->
-      <path d="M232 262 q 36 -22 72 0 l -6 -16 h -60 z" fill="#2b2320" stroke="#e8c476" stroke-width="2"/><text x="268" y="256" font-size="14" text-anchor="middle">💛</text>
-      <!-- BuskerBot: a small round machine with a menu board -->
-      <g class="bob">
-        <rect x="112" y="186" width="68" height="60" rx="18" fill="#5fb3c6" stroke="#0f3a44" stroke-width="2.5"/>
-        <rect x="140" y="170" width="12" height="18" rx="4" fill="#0f3a44"/><circle cx="146" cy="166" r="6" fill="#ffe08a"/>
-        <g class="blink"><circle cx="134" cy="210" r="6" fill="#0f3a44"/><circle cx="158" cy="210" r="6" fill="#0f3a44"/></g>
-        <path d="M134 228 q 12 10 24 0" fill="none" stroke="#0f3a44" stroke-width="3" stroke-linecap="round"/>
-        <rect x="88" y="222" width="12" height="36" rx="5" fill="#5fb3c6" stroke="#0f3a44" stroke-width="2"/><rect x="180" y="222" width="12" height="36" rx="5" fill="#5fb3c6" stroke="#0f3a44" stroke-width="2"/>
-        <rect x="40" y="200" width="64" height="48" rx="6" fill="#f7efe2" stroke="#6b5541" stroke-width="2"/><text x="72" y="220" font-size="11" text-anchor="middle" fill="#1a130f" font-family="sans-serif" font-weight="700">MENU</text><text x="72" y="238" font-size="12" text-anchor="middle">🎵 💌 🎸</text>
-      </g>
-      <text x="320" y="340" font-size="13" text-anchor="middle" fill="#c9bba6" font-family="sans-serif">drawn by machines of the ʻohana · no photo of anyone</text>
-    </svg>
-    <h1 id="h1">The Ethereum Bard is busking</h1>
-    <p class="lead"><strong>Shaka Lei Kaumaka</strong> plays. <strong>BuskerBot</strong> keeps the hat: pick a song, a dedication or a chord lesson, gift in <strong>USDC on Base from any wallet</strong> — wallet to wallet, to the Bard's own address. Every gift is a public line.</p>
-    <p><span class="machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana — it says so, and it holds nothing.</span></p>
-    <p><a class="btn" href="#menu">🎵 Pick from the menu</a></p>
+    <div class="scene" role="img" aria-label="A live drawing, animated by machines of the ʻohana after MuShaKa's poster: a friendly robot steward with a flower lei plays ukulele while surfing a turquoise wave above Open Source Orchestra musicians at sunset. Every 36 seconds a second rider crosses the water.">
+      <svg viewBox="0 0 1200 800" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A6B"/><stop offset=".45" stop-color="#FFC46B"/><stop offset=".6" stop-color="#FFE39A"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BC4D1"/><stop offset="1" stop-color="#0B7FA8"/></linearGradient>
+          <radialGradient id="sunglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE39A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE39A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="board" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FDBA4D"/></linearGradient>
+          <linearGradient id="eth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+          <path id="spark" d="M0,-9 C1.5,-3 3,-1.5 9,0 C3,1.5 1.5,3 0,9 C-1.5,3 -3,1.5 -9,0 C-3,-1.5 -1.5,-3 0,-9Z"/>
+          <g id="hib"><circle cx="0" cy="-13" r="9" fill="currentColor"/><circle cx="12" cy="-4" r="9" fill="currentColor"/><circle cx="8" cy="10" r="9" fill="currentColor"/><circle cx="-8" cy="10" r="9" fill="currentColor"/><circle cx="-12" cy="-4" r="9" fill="currentColor"/><circle r="5" fill="#F59E0B"/></g>
+          <g id="note"><path d="M0,0 v-34 l22,-6 v30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-6" cy="2" rx="8" ry="6" fill="currentColor"/><ellipse cx="16" cy="-6" rx="8" ry="6" fill="currentColor"/></g>
+          <g id="ethd"><path d="M0,-30 L22,0 L0,12 L-22,0Z" fill="url(#eth)"/><path d="M0,18 L22,4 L0,36 L-22,4Z" fill="url(#eth)" opacity=".8"/><path d="M0,-30 L0,12 L22,0Z" fill="#fff" opacity=".25"/></g>
+          <g id="palm"><path d="M0,0 C30,-40 70,-60 120,-62 C80,-40 50,-20 30,8Z" fill="#0F9B8E"/><path d="M0,0 C20,-50 40,-90 60,-130 C44,-90 30,-50 16,6Z" fill="#12B3A4"/><path d="M0,0 C-30,-40 -70,-60 -120,-62 C-80,-40 -50,-20 -30,8Z" fill="#0F9B8E"/><path d="M0,0 C-10,-50 -20,-100 -10,-140 C2,-100 8,-50 10,4Z" fill="#17C4B3"/></g>
+          <!-- the steward: robot with lei + ukulele on a board (also used on the photo wall and as the crossing rider) -->
+          <symbol id="steward" viewBox="0 0 300 320" overflow="visible">
+            <ellipse cx="150" cy="300" rx="130" ry="18" fill="url(#board)" stroke="#B45309" stroke-width="3"/><path d="M40,296 H260" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="120" y="248" width="22" height="36" rx="8" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/><rect x="162" y="248" width="22" height="36" rx="8" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/>
+            <rect x="104" y="140" width="92" height="112" rx="26" fill="#B9D8E8" stroke="#5F7F94" stroke-width="3"/>
+            <rect x="96" y="150" width="20" height="60" rx="10" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3" transform="rotate(26 106 150)"/><rect x="184" y="150" width="20" height="60" rx="10" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3" transform="rotate(-30 194 150)"/>
+            <g transform="translate(150 205) rotate(-28)"><rect x="18" y="-9" width="86" height="18" rx="6" fill="#8B4513"/><ellipse cx="0" cy="0" rx="34" ry="28" fill="#B5651D" stroke="#6B3A0E" stroke-width="3"/><circle r="9" fill="#2b1a0c"/><path d="M-20,-10 H96 M-20,-3 H96 M-20,4 H96 M-20,11 H96" stroke="#FDE68A" stroke-width="1.6" opacity=".9"/><rect x="100" y="-11" width="14" height="22" rx="3" fill="#6B3A0E"/></g>
+            <circle cx="118" cy="214" r="9" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/>
+            <path d="M104,150 C130,185 170,185 196,150" fill="none" stroke="#16A34A" stroke-width="5"/>
+            <g style="color:#FF4D2E"><use href="#hib" transform="translate(106 152) scale(.55)"/></g><g style="color:#F59E0B"><use href="#hib" transform="translate(128 172) scale(.55)"/></g><g style="color:#E93A8A"><use href="#hib" transform="translate(150 178) scale(.6)"/></g><g style="color:#F59E0B"><use href="#hib" transform="translate(172 172) scale(.55)"/></g><g style="color:#FF4D2E"><use href="#hib" transform="translate(194 152) scale(.55)"/></g>
+            <rect x="92" y="40" width="116" height="96" rx="28" fill="#B9D8E8" stroke="#5F7F94" stroke-width="3"/><rect x="104" y="54" width="92" height="70" rx="20" fill="#DCEEF6"/>
+            <circle cx="90" cy="92" r="10" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/><circle cx="210" cy="92" r="10" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/>
+            <circle cx="130" cy="86" r="8" fill="#1A2332"/><circle cx="170" cy="86" r="8" fill="#1A2332"/><circle cx="133" cy="83" r="2.5" fill="#fff"/><circle cx="173" cy="83" r="2.5" fill="#fff"/>
+            <circle cx="118" cy="104" r="7" fill="#FFB3B3" opacity=".8"/><circle cx="182" cy="104" r="7" fill="#FFB3B3" opacity=".8"/>
+            <path d="M138,104 Q150,116 162,104" fill="none" stroke="#1A2332" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M150,40 V14" stroke="#5F7F94" stroke-width="4"/><circle cx="150" cy="10" r="8" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          </symbol>
+        </defs>
+
+        <!-- sky, sun, rays -->
+        <rect width="1200" height="800" fill="url(#sky)"/>
+        <g class="m-sky">
+          <g class="m-rays2" fill="#FFB36B"><path d="M300,245 L-200,45 L-200,120Z"/><path d="M300,245 L80,-200 L160,-200Z"/><path d="M300,245 L600,-200 L520,-200Z"/><path d="M300,245 L900,80 L900,160Z"/><path d="M300,245 L900,500 L900,420Z"/><path d="M300,245 L-200,500 L-200,420Z"/></g>
+          <g class="m-rays" fill="#FFD27A" opacity=".75"><path d="M300,245 L-100,-150 L-40,-200Z"/><path d="M300,245 L300,-260 L370,-250Z"/><path d="M300,245 L740,-120 L780,-60Z"/><path d="M300,245 L820,330 L800,400Z"/><path d="M300,245 L320,760 L250,760Z"/><path d="M300,245 L-220,330 L-200,400Z"/></g>
+          <circle cx="300" cy="245" r="230" fill="url(#sunglow)"/>
+          <circle class="m-sun" cx="300" cy="245" r="112" fill="#FF6B5A"/><circle class="m-sun" cx="300" cy="245" r="92" fill="#FF8A72" opacity=".9"/>
+          <g class="m-cloud1" fill="#FF8C78" opacity=".85"><ellipse cx="150" cy="420" rx="150" ry="34"/><ellipse cx="90" cy="400" rx="70" ry="30"/><ellipse cx="230" cy="398" rx="80" ry="34"/></g>
+          <g class="m-cloud2" fill="#FFA98F" opacity=".8"><ellipse cx="520" cy="110" rx="150" ry="30"/><ellipse cx="470" cy="92" rx="70" ry="28"/><ellipse cx="600" cy="92" rx="76" ry="30"/></g>
+        </g>
+
+        <!-- sea + the curling wave -->
+        <rect y="470" width="1200" height="330" fill="url(#sea)"/>
+        <g class="m-far"><g class="m-wave2" fill="#15A9C0" opacity=".7"><path d="M0,520 C150,490 250,560 400,520 C550,480 650,560 800,520 C950,480 1050,560 1200,520 V800 H0Z"/></g></g>
+        <g class="m-wave">
+          <path d="M1200,120 C1000,120 820,220 760,380 C720,470 760,560 880,560 C1000,560 1040,470 1020,420 C990,360 920,370 900,420 C890,450 910,480 940,480" fill="none" stroke="#1FB6CB" stroke-width="150" stroke-linecap="round"/>
+          <path d="M1200,120 C1000,120 820,220 760,380 C720,470 760,560 880,560 C1000,560 1040,470 1020,420" fill="none" stroke="#0E95B4" stroke-width="100" stroke-linecap="round"/>
+          <path d="M1200,120 C1000,120 820,220 760,380 C720,470 760,560 880,560" fill="none" stroke="#1FB6CB" stroke-width="50" stroke-linecap="round"/>
+          <path d="M1200,120 C1000,120 820,220 760,380 C720,470 760,560 880,560 C1000,560 1040,470 1020,420" fill="none" stroke="#BFF3F8" stroke-width="6" stroke-dasharray="20 28" stroke-linecap="round" opacity=".8"/>
+          <g class="m-foam" fill="#fff"><circle cx="860" cy="570" r="12"/><circle cx="900" cy="580" r="8"/><circle cx="940" cy="560" r="10"/><circle cx="820" cy="585" r="7"/><circle cx="990" cy="540" r="7"/><circle cx="780" cy="560" r="9"/></g>
+        </g>
+        <path d="M0,600 C120,580 200,620 320,600 C440,580 540,630 660,600 C780,570 900,630 1040,600 C1100,590 1150,595 1200,600 V800 H0Z" fill="#0B7FA8" opacity=".55"/>
+
+        <!-- palms + hibiscus (sway) -->
+        <g transform="translate(-10 560)"><g class="m-palm"><use href="#palm" transform="scale(1.6)"/></g></g>
+        <g transform="translate(1210 540)"><g class="m-palm p2"><use href="#palm" transform="scale(-1.5 1.5)"/></g></g>
+        <g transform="translate(60 130)" style="color:#FF4D2E"><g class="m-hib"><use href="#hib" transform="scale(2.4)"/></g></g>
+        <g transform="translate(1120 230)" style="color:#E93A8A"><g class="m-hib h2"><use href="#hib" transform="scale(2.6)"/></g></g>
+        <g transform="translate(150 640)" style="color:#E93A8A"><g class="m-hib h3"><use href="#hib" transform="scale(2.8)"/></g></g>
+        <g transform="translate(1060 660)" style="color:#F59E0B"><g class="m-hib"><use href="#hib" transform="scale(2.5)"/></g></g>
+        <g transform="translate(1150 60)" style="color:#FF4D2E"><g class="m-hib h2"><use href="#hib" transform="scale(1.8)"/></g></g>
+
+        <!-- ETH diamonds floating -->
+        <g transform="translate(1000 290)"><g class="m-eth"><use href="#ethd" transform="scale(1.3)"/></g></g>
+        <g transform="translate(1110 400)"><g class="m-eth e2"><use href="#ethd"/></g></g>
+        <g transform="translate(190 470)"><g class="m-eth e3"><use href="#ethd" transform="scale(.9)"/></g></g>
+        <g transform="translate(930 470)"><g class="m-eth e4"><use href="#ethd" transform="scale(1.1)"/></g></g>
+
+        <!-- the steward riding (bob + tilt) with splashes -->
+        <g class="m-rider"><g transform="translate(410 150)"><use href="#steward" width="300" height="320"/></g>
+          <g transform="translate(560 300)"><g class="m-strum"><circle cx="20" cy="-6" r="10" fill="#9DBBD0" stroke="#5F7F94" stroke-width="3"/></g></g>
+          <g class="m-blink"><rect x="528" y="226" width="22" height="18" rx="6" fill="#DCEEF6"/><rect x="570" y="226" width="22" height="18" rx="6" fill="#DCEEF6"/></g>
+          <g class="m-ant"><circle cx="560" cy="160" r="14" fill="#FDE68A" opacity=".55"/></g>
+        </g>
+        <g class="m-splash" fill="#BFF3F8"><circle cx="470" cy="420" r="9"/><circle cx="450" cy="400" r="6"/><circle cx="490" cy="440" r="5"/></g>
+        <g class="m-splash s2" fill="#E0FBFF"><circle cx="650" cy="430" r="8"/><circle cx="680" cy="410" r="5"/><circle cx="700" cy="450" r="6"/></g>
+        <g class="m-splash s3" fill="#fff"><circle cx="520" cy="440" r="6"/><circle cx="600" cy="450" r="7"/></g>
+
+        <!-- notes rising from the ukulele -->
+        <g transform="translate(650 230)" style="color:#FF4D2E"><g class="m-note"><use href="#note"/></g></g>
+        <g transform="translate(700 260)" style="color:#F59E0B"><g class="m-note n2"><use href="#note" transform="scale(.8)"/></g></g>
+        <g transform="translate(620 180)" style="color:#E93A8A"><g class="m-note n3"><use href="#note" transform="scale(.7)"/></g></g>
+        <g transform="translate(470 200)" style="color:#7C3AED"><g class="m-note n4"><use href="#note" transform="scale(.9)"/></g></g>
+        <g transform="translate(730 150)" style="color:#FF4D2E"><g class="m-note n5"><use href="#note" transform="scale(1.1)"/></g></g>
+
+        <!-- sparkles -->
+        <g fill="#FFF3C4"><g transform="translate(760 120) scale(1.4)"><use class="m-spark" href="#spark"/></g><g transform="translate(160 300) scale(1.1)"><use class="m-spark k2" href="#spark"/></g><g transform="translate(1060 520) scale(1.2)"><use class="m-spark k3" href="#spark"/></g><g transform="translate(880 300) scale(1)"><use class="m-spark k4" href="#spark"/></g><g transform="translate(400 470) scale(.9)"><use class="m-spark k5" href="#spark"/></g></g>
+
+        <!-- the second rider, crossing every 36 s -->
+        <g class="m-cross"><g transform="translate(0 560)"><use href="#steward" width="300" height="320" transform="scale(.42)"/></g></g>
+
+        <!-- the Open Source Orchestra musicians at the bottom (groove), the wooden stage, bunting -->
+        <g transform="translate(250 650)"><g class="m-band"><circle cx="0" cy="0" r="34" fill="#5B3A29"/><circle cx="0" cy="-8" r="32" fill="#2a1a12"/><rect x="-44" y="30" width="88" height="90" rx="30" fill="#0284C7"/><path d="M-30,56 l62,-18" stroke="#8B4513" stroke-width="14" stroke-linecap="round"/><circle cx="-24" cy="62" r="22" fill="#B5651D"/><path d="M-46,-6 H46" stroke="#FF4D2E" stroke-width="8"/></g></g>
+        <g transform="translate(470 660)"><g class="m-band b2"><circle cx="0" cy="0" r="34" fill="#F1C7A5"/><path d="M-36,-12 a36,36 0 0 1 72,0 l-4,28 h-64Z" fill="#1A2332"/><rect x="-46" y="30" width="92" height="90" rx="30" fill="#F59E0B"/><path d="M-36,48 C-20,80 20,80 36,48" fill="none" stroke="#E93A8A" stroke-width="7"/><rect x="-60" y="100" width="48" height="40" rx="8" fill="#B5651D"/><rect x="12" y="100" width="48" height="40" rx="8" fill="#B5651D"/></g></g>
+        <g transform="translate(720 660)"><g class="m-band b3"><circle cx="0" cy="0" r="34" fill="#6B3E26"/><path d="M-40,-20 h80 l-6,-14 h-68Z" fill="#E93A8A"/><rect x="-44" y="30" width="88" height="90" rx="30" fill="#FF4D2E"/><ellipse cx="-10" cy="116" rx="34" ry="12" fill="#8B4513"/><rect x="-44" y="116" width="68" height="30" rx="6" fill="#B5651D"/></g></g>
+        <g transform="translate(940 660)"><g class="m-band b4"><circle cx="0" cy="0" r="34" fill="#F7D9C4"/><circle cx="20" cy="-30" r="14" fill="#6B3E26"/><rect x="-44" y="30" width="88" height="90" rx="30" fill="#009E8E"/><path d="M-44,56 H44 M-44,76 H44 M-44,96 H44" stroke="#FF8A72" stroke-width="6"/><path d="M-20,70 l60,-30" stroke="#8B4513" stroke-width="12" stroke-linecap="round"/><circle cx="-18" cy="72" r="20" fill="#B5651D"/></g></g>
+        <rect y="748" width="1200" height="52" fill="#9A5A2B"/><path d="M0,748 H1200" stroke="#C97B3F" stroke-width="6"/>
+        <g fill="#F59E0B"><path d="M60,760 l22,30 l22,-30Z"/><path d="M200,760 l22,30 l22,-30Z" fill="#E93A8A"/><path d="M340,760 l22,30 l22,-30Z" fill="#009E8E"/><path d="M480,760 l22,30 l22,-30Z" fill="#FF4D2E"/><path d="M620,760 l22,30 l22,-30Z" fill="#7C3AED"/><path d="M760,760 l22,30 l22,-30Z" fill="#E93A8A"/><path d="M900,760 l22,30 l22,-30Z" fill="#F59E0B"/><path d="M1040,760 l22,30 l22,-30Z" fill="#009E8E"/></g>
+      </svg>
+      <img class="poster-rm" src="assets/poster-mushaka.webp" alt="" width="1600" height="1067" loading="lazy">
+    </div>
+    <div class="hero-copy">
+      <h1 id="h1">The Steward is busking</h1>
+      <p class="lead">Playing along while <strong>Shaka</strong> plays — gift a <strong>song request</strong> or a <strong>dedication</strong>. Any wallet, wallet to wallet, every gift a public line.</p>
+      <p class="cta"><a class="btn" href="#give">🎁 Gift the music</a> <a class="btn btn--ghost" href="#flow">See where a gift goes ↓</a></p>
+      <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana — it says so, and it holds nothing.</span></p>
+      <p class="small dim">● LIVE means: live when Shaka plays; the page itself is always open.</p>
+      <p class="rider-say" aria-live="off">🏄 “Give good vibes to Shaka so the wave keeps riding!”</p>
+    </div>
   </section>
 
-  <section class="menu" id="menu" aria-labelledby="h-menu">
-    <h2 id="h-menu">The menu</h2>
-    <p class="dim">Three things the Bard does for a gift. Tap one; the gift card opens right here. Prices are in USDC on Base and live in one file, <a class="mono" href="prices.json">prices.json</a>.</p>
+  <figure class="poster">
+    <img src="assets/poster-mushaka.webp" width="1600" height="1067" alt="MuShaKa's poster: a friendly robot steward with a flower lei playing ukulele while surfing a turquoise wave above Open Source Orchestra musicians at sunset" loading="lazy" decoding="async">
+    <figcaption>The poster — design: MuShaKa 🎼 (approved by Shaka 1 Dec 2026). The live scene above is the ʻohana's drawing of it; with reduced motion the poster itself stands in.</figcaption>
+  </figure>
+
+  <section class="wall" aria-labelledby="h-wall">
+    <h2 id="h-wall" class="small dim" style="font-size:1rem">The wall behind the steward</h2>
+    <div class="wall-stage" role="img" aria-label="Photos of Shaka Lei Kaumaka on stage crossfade behind the steward: with a drawn fox mask on an orchestra stage; smiling with the ukulele in purple light; hands on the ukulele fretboard; barefoot on ukulele jamming with a drummer in Cannes; a portrait.">
+      <img src="photos/shaka-live.webp" alt="" width="1200" height="800" decoding="async">
+      <img src="photos/shaka-uke-smile.webp" alt="" width="800" height="1200" loading="lazy" decoding="async">
+      <img src="photos/shaka-uke-hands.webp" alt="" width="800" height="1200" loading="lazy" decoding="async">
+      <img src="photos/cannes-shaka-drums.webp" alt="" width="800" height="1200" loading="lazy" decoding="async">
+      <img src="photos/fox-mask-shaka.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+      <img src="photos/portrait-shaka.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+      <svg class="steward m-bob" viewBox="0 0 300 320" aria-hidden="true" focusable="false"><use href="#steward"/></svg>
+    </div>
+    <p class="small dim">↑ Open Source Orchestra photos shuffle behind the steward all night — Shaka's own photos from his own pages (<a href="photos/CREDITS.md">credits</a>).</p>
+  </section>
+
+  <div id="menu"></div>
+  <section class="menu card-box" id="give" aria-labelledby="h-menu">
+    <h2 id="h-menu">Gift the music 🎁</h2>
+    <p class="dim">Any token, any amount. Three things the Bard does for a gift — tap one; the gift card opens right here. Prices are in USDC on Base and live in one file, <a class="mono" href="prices.json">prices.json</a>.</p>
+    <p class="tokens" aria-label="tokens"><span class="chip">ETH</span><span class="chip">USDC</span><span class="chip">DAI</span><span class="chip">HBAR</span><span class="chip">…any token</span><span class="small dim">— the card below quotes USDC on Base today; the kit's swap route (<a href="gift/">gift/</a>) takes the rest, built for your wallet to sign.</span></p>
     <p id="menu-say" class="small dim" aria-live="polite"></p>
     <ul class="cards" id="cards" aria-label="menu"></ul>
     <div class="custom" id="custom" hidden>
@@ -99,10 +198,37 @@
     </section>
   </section>
 
-  <section class="counter" id="counter" aria-labelledby="h-count">
+  <section class="split card-box" id="split" aria-labelledby="h-split">
+    <h2 id="h-split">Try it — slide a gift 🎚️</h2>
+    <p class="dim">The ʻohana's canon split, the one the Reserve books: <b>artist 96.3 %</b> · <b>steward 3.69 %</b> · <b>named artists 0.01 %</b>. Numbers here are arithmetic on the slider, not a quote.</p>
+    <label for="g-range">Gift, in dollars</label>
+    <div class="big" aria-live="polite">$<span id="g-total" class="num">36.00</span></div>
+    <input id="g-range" type="range" min="1" max="200" step="1" value="36" aria-describedby="g-shares">
+    <div class="bar" aria-hidden="true"><i class="a" style="width:96.3%"></i><i class="s" style="width:3.69%"></i><i class="n" style="width:.01%"></i></div>
+    <div class="shares" id="g-shares">
+      <div class="a"><small>🎤 Artist · 96.3 %</small><b>$<span id="g-a">34.67</span></b><small>to Shaka — a gift, freely given</small></div>
+      <div class="s"><small>🤖 Steward · 3.69 %</small><b>$<span id="g-s">1.33</span></b><small>to the machine — inference, storage, on-chain fees</small></div>
+      <div class="n"><small>🎶 Named artists · 0.01 %</small><b>$<span id="g-n">0.00</span></b><small>to the artists a song names — the ʻohana's rule, not a rounding remainder</small></div>
+    </div>
+    <p class="small dim" style="margin-top:12px">MuShaKa's plan reads "the 0.01 % rounding remainder stays in the agent's pot"; the ʻohana's canon gives that 0.01 % to named artists, so this page shows the canon. Cents are rounded to the nearest; a real gift is booked by the Reserve, not by this slider.</p>
+  </section>
+
+  <section class="flow" id="flow" aria-labelledby="h-flow">
+    <h2 id="h-flow">See where a gift goes</h2>
+    <p class="dim">Five steps. Each one carries its own status — a status never says more than its proof.</p>
+    <ol class="steps">
+      <li><span class="em">💝</span><b>Fan gifts</b><span class="small">Any wallet, from this page — USDC on Base, wallet to wallet, to osoartist.eth.</span><br><span class="st ok">live on this page</span></li>
+      <li><span class="em">🦄</span><b>Uniswap swaps</b><span class="small">Any other token → USDC, quoted by the kit and built for the <em>giver's</em> wallet to sign.</span><br><span class="st wip">in the kit (gift/) · opens after Shaka signs</span></li>
+      <li><span class="em">⚖️</span><b>The split</b><span class="small">96.3 % artist · 3.69 % steward · 0.01 % named artists — booked by the ʻohana's Reserve.</span><br><span class="st wip">Reserve in the kit · not wired to this page yet</span></li>
+      <li><span class="em">🧾</span><b>Hedera books</b><span class="small">One line per receipt on the ʻohana's Hedera testnet topic — read it on <a href="https://hashscan.io/testnet/topic/0.0.11738114" rel="noopener">HashScan, topic 0.0.11738114</a>.</span><br><span class="st ok">testnet topic live · counted below</span></li>
+      <li><span class="em">📦</span><b>The capsule</b><span class="small">What the steward remembers — sealed by Artist Choice, public or private.</span><br><span class="st wip">in the kit · not on this page yet</span></li>
+    </ol>
+  </section>
+
+  <section class="counter card-box" id="counter" aria-labelledby="h-count">
     <h2 id="h-count">The hat, counted in public</h2>
     <p class="dim">Nothing connects until you tap. Then this page reads two keyless public sources and shows exactly what they say: the ʻohana's Hedera testnet topic (one line per anchored receipt, the shape every gift line takes) and the Base chain itself (USDC transfers to <span id="pay-to" class="mono"></span>).</p>
-    <p><button class="btn" id="count" type="button">Count the gifts</button> <span id="count-say" class="small dim" aria-live="polite"></span></p>
+    <p><button class="btn btn--teal" id="count" type="button">Count the gifts</button> <span id="count-say" class="small dim" aria-live="polite"></span></p>
     <div class="stats">
       <div class="stat"><div class="n" id="h-n">—</div><div class="l" id="h-l">lines on the ʻohana's Hedera testnet topic 0.0.11738114</div><ul class="lines" id="h-lines"></ul></div>
       <div class="stat"><div class="n" id="b-n">—</div><div class="l" id="b-l">USDC gifts on Base to osoartist.eth, read from the chain</div><ul class="lines" id="b-lines"></ul></div>
@@ -110,15 +236,21 @@
     <p class="small dim">Ledger line shape: <span class="mono">ohatag/0.1 &lt;kind&gt; sha256:&lt;64 hex&gt;</span> — ≤ 128 bytes, readable on HashScan without our software. A gift line uses kind <span class="mono">gift</span> over the hash of its ledger row.</p>
   </section>
 
+  <section class="vibes card-box" id="vibes" aria-labelledby="h-vibes">
+    <h2 id="h-vibes">Send Shaka good vibes 💜</h2>
+    <p>Letters, voice and video notes (coming within the hour).</p>
+  </section>
+
   <footer>
     <p><strong>Gifts are gifts.</strong> No token of ours, no promised return, nothing held by us: USDC goes from your wallet to the Bard's address, 0x25965899f4600b3AA5362ee4f34be95E5E62c934 (osoartist.eth), the ʻohana's one address for every gift and the steward's share today.</p>
-    <p>🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana. The wallet friends are drawings made by machines of the ʻohana — independent characters, not any wallet's logo or mascot (<a href="gift/friends/NOTICE">NOTICE</a>).</p>
-    <p>Words and drawings <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · the frame keeps its own licences (<a href="vendor/frames/NOTICE">vendor/frames/NOTICE</a>, <a href="NOTICE-ohana-sanctuary">NOTICE-ohana-sanctuary</a>). Built with the ʻOhana Sanctuary door kit.</p>
+    <p>🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana. The wallet friends and the steward are drawings made by machines of the ʻohana — independent characters, not any wallet's logo or mascot (<a href="gift/friends/NOTICE">NOTICE</a>).</p>
+    <p>design: MuShaKa 🎼 (approved by Shaka 1 Dec 2026) · build: the ʻohana. Words and drawings <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · fonts Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono under the <a href="fonts/NOTICE">SIL Open Font License 1.1</a> · the frame keeps its own licences (<a href="vendor/frames/NOTICE">vendor/frames/NOTICE</a>, <a href="NOTICE-ohana-sanctuary">NOTICE-ohana-sanctuary</a>). Built with the ʻOhana Sanctuary door kit; the previous page is <a href="index.v1.html">index.v1.html</a>.</p>
     <p>Something here should not be here? Write to <a href="mailto:contribute@opensourceorchestra.org">contribute@opensourceorchestra.org</a> — we take it down the same day. Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (<a href="https://opensourceorchestra.org">opensourceorchestra.org</a>).</p>
   </footer>
 </main>
 <script src="assets/owh.js" defer></script>
 <script type="module" src="assets/stage.js"></script>
+<script type="module" src="assets/stage-v2.js"></script>
 <script>
 // ʻŌlelo (lang.js) — the BUTTON LAW scar: only on screens ≥ 560 px, and only after the visitor's own touch (law L10: nothing connects before you act).
 (function () {
