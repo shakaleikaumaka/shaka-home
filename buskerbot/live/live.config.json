@@ -1,0 +1,17 @@
+{
+  "spec": "buskerbot-live/0.1",
+  "note": "The one file to edit for the stream. busker_addr is written by tools/build.py from /shared/busker/ADDRESS.txt (EIP-55) — null until BUSKERBOT's wallet exists. youtube_url / x_url: Shaka pastes the watch links when the streams exist (null = 'the link lands here'). chat_feed: a PUBLIC, opt-in lines feed {lines:[{name,text,ts}]} — null until one exists (then the bubble only says hi).",
+  "jam": "2026-12-06",
+  "since": "2026-12-05T14:18:50Z",
+  "give_url": "https://ethereumbard.com/buskerbot/#give",
+  "books_url": "https://busker-books.shakaverse.workers.dev/books/2026-12-06",
+  "busker_addr": "0x508b5a898d631247c7305d192a06019550b21947",
+  "usdc_base": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "rpc_head": "https://mainnet.base.org",
+  "rpc_logs": "https://base-rpc.publicnode.com",
+  "chat_feed": null,
+  "say_hi": "ethereumbard.com/buskerbot",
+  "youtube_url": null,
+  "x_url": null,
+  "poll_s": 20
+}
