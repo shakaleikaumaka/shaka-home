@@ -7,6 +7,8 @@
     { "pattern": "gift-rail.opensourceorchestra.org", "custom_domain": true }
   ],
   "observability": { "enabled": true },
+  // v1.2 (5 Dec 2026): BuskerBot's own wallet — the pinned payee of /busker/* (public address, not a secret; EIP-55 checked by the Worker at startup)
+  "vars": { "PAYTO_BUSKER": "0x508b5a898d631247c7305d192a06019550b21947" },
   "ratelimits": [
     { "name": "GIFT_LIMITER", "namespace_id": "4802", "simple": { "limit": 40, "period": 60 } }
   ]
