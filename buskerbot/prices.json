@@ -40,7 +40,7 @@
       "id": "dedication",
       "emoji": "💌",
       "name": "Dedication",
-      "usd": 5,
+      "usd": 6,
       "line": "A song for someone you love, said out loud from the stage.",
       "note": "for whom, and why?"
     },
@@ -48,7 +48,7 @@
       "id": "lesson",
       "emoji": "🎸",
       "name": "Chord lesson",
-      "usd": 10,
+      "usd": 9,
       "line": "Shaka shows you the chords of the song, slowly, by ear.",
       "note": "which song do you want to learn?"
     }
