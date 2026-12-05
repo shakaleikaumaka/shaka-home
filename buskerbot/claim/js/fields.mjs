@@ -9,7 +9,15 @@ import { toChecksumAddress } from './lib/address.mjs';
 
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/;
 export const PARENT_RE = /^(?:[a-z0-9-]{1,63}\.)+eth$/;
-export const JAM_RE = /^\d{4}-\d{2}-\d{2}$/;
+// A jam id is the jam's day (YYYY-MM-DD) or a REHEARSAL id (sysadmin, 5 Dec 2026 15:4xZ): a rehearsal runs on its own books, never on a jam day's,
+// and BuskerBot's payout refuses to pay one (payout.mjs: dry run only). Neither form can hold ":" or "/", so KV prefixes ("claim:<jam>:") never collide.
+export const JAM_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const REHEARSAL_RE = /^rehearsal-[0-9a-z-]{1,40}$/;
+export const JAM_RE = /^(?:\d{4}-\d{2}-\d{2}|rehearsal-[0-9a-z-]{1,40})$/;
+export const JAM_WORDS = 'jam is a day YYYY-MM-DD or a rehearsal id rehearsal-<1–40 of a–z 0–9 ->';
+export const isRehearsal = (jam) => typeof jam === 'string' && REHEARSAL_RE.test(jam);
+/** The jam a PAGE uses: `?jam=` is taken ONLY when it is a rehearsal id; anything else (a day, junk, empty, absent) → the page's own default. */
+export function pageJam(param, fallback) { return isRehearsal(param) ? param : fallback; }
 export const ADDR_RE = /^0x[0-9a-fA-F]{40}$/;
 export const SIG_RE = /^0x[0-9a-fA-F]{130}$/;
 

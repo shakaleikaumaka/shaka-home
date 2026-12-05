@@ -51,6 +51,7 @@
   .result { border: 3px solid var(--teal); }
   .result[hidden], [hidden] { display: none !important; }
   .cmd { font: .85rem/1.45 var(--mono); background: var(--navy); color: #fff; border-radius: 12px; padding: 12px; white-space: pre-wrap; word-break: break-all; }
+  .rehearsal { margin: 4px 0 14px; padding: 10px 14px; border-radius: 14px; border: 2px dashed var(--coral); background: #FFF4E5; font-weight: 700; }
   .back { margin: 14px 0 0; padding: 14px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--line); }
   footer { margin-top: 28px; font-size: .92rem; color: var(--dim); }
   /* phones: the stage's frame keeps two small corner stacks at rest (left x 8–46 px from y 52; right x −57…−13 px, y 45–148): the header band and the
@@ -65,9 +66,10 @@
   </header>
 
   <h1>Claim your share of today's gifts</h1>
+  <p class="rehearsal" id="rehearsal" hidden>🎭 Rehearsal: these are the practice books <span class="mono" id="rehearsal-id"></span>, not a jam day's. A rehearsal is never paid.</p>
   <p class="lead">Played at the jam today? Every artist who played at least <b id="min-min">36.9</b> minutes and says yes to a seat on ENS gets an <b>equal share</b> of the gifts. You sign one short text with your wallet — signing is free: no gas, no transaction, nothing leaves your wallet.</p>
   <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana. It keeps the books and pays from its own wallet after the jam. It never asks for your seed phrase.</span></p>
-  <p class="hint">USDC on Base tonight; other networks soon. Nothing on this page talks to any server until you press the sign button. The public books: <a href="../books/">📒 /buskerbot/books/</a></p>
+  <p class="hint">USDC on Base tonight; other networks soon. Nothing on this page talks to any server until you press the sign button. The public books: <a href="../books/" id="books-link">📒 /buskerbot/books/</a></p>
 
   <ol class="csteps">
     <li class="step card-box" id="step-slug">
@@ -176,7 +178,7 @@
 </main>
 <script type="application/json" id="claim-config">{"api": "https://busker-books.shakaverse.workers.dev", "jam": "2026-12-06", "parent": "osoartist.eth", "min_minutes": "36.9"}</script>
 <script src="../assets/owh.js" defer></script>
-<script type="module" src="claim.js"></script>
+<script type="module" src="claim.js?v=20261205-rehearsal"></script>
 <!-- ohana:frame:start v0.1 -->
 <script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/shakaleikaumaka.com.json" defer></script>
 <!-- ohana:frame:end -->

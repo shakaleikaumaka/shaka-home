@@ -3,7 +3,7 @@
 // claims.mjs — the artist's claim and the ENS seat consent: two EIP-191 personal_sign texts (https://eips.ethereum.org/EIPS/eip-191 — the digest is
 // keccak256("\x19Ethereum Signed Message:\n" + byteLength + message), as the kit's packages/gift-rail/src/wallets.mjs personalMessageHash).
 // The claim text, exactly (BUSKERBOT-WALLET brief, decision 4) — 8 lines, LF, nothing else:
-//   ohana-claim/0.1 · jam: <YYYY-MM-DD> · slug: <slug> · to: <0xEIP55> · token: <USDC|ETH|cbBTC|DAI> · chain: base · nonce: <uuid4> · ts: <ISO-8601 UTC>
+//   ohana-claim/0.1 · jam: <YYYY-MM-DD | rehearsal-…> · slug: <slug> · to: <0xEIP55> · token: <USDC|ETH|cbBTC|DAI> · chain: base · nonce: <uuid4> · ts: <ISO-8601 UTC>
 // The consent text, exactly — 7 lines:
 //   ohana-seat-consent/0.1 · jam: … · slug: … · name: <slug>.<parent> · by: <0xEIP55 signer> · ts: … · I consent to a seat <slug>.<parent> — my name on the books.
 // WHO MAY CLAIM (amendment A1 of the brief, 14:5xZ — the "/bind" rule): a claim is PAYABLE only when its signer is the slug's BOUND roster address (`to` may then be
@@ -16,6 +16,8 @@ import { concat, utf8, bytesToHex } from './lib/bytes.mjs';
 import { recoverAddress } from './lib/secp256k1.mjs';
 import { toChecksumAddress } from './lib/address.mjs';
 import { checkSlug, checkAddr, JAM_RE, SIG_RE } from './fields.mjs';
+// the words of fields.mjs JAM_WORDS, kept here so this file links against an older fields.mjs a browser may still hold for ≤ 10 min after a deploy (test/rehearsal.test.mjs: equal)
+export const JAM_WHY = 'jam is a day YYYY-MM-DD or a rehearsal id rehearsal-<1–40 of a–z 0–9 ->';
 
 export const CLAIM_SPEC = 'ohana-claim/0.1';
 export const CONSENT_SPEC = 'ohana-seat-consent/0.1';
@@ -67,7 +69,7 @@ function parseLines(text, spec, fields, trailer) {
 export function parseClaim(text) {
   const p = parseLines(text, CLAIM_SPEC, CLAIM_FIELDS, false); if (!p.ok) return p;
   const f = p.fields;
-  if (!JAM_RE.test(f.jam)) return { ok: false, reason: 'jam is a date YYYY-MM-DD' };
+  if (!JAM_RE.test(f.jam)) return { ok: false, reason: JAM_WHY };
   const s = checkSlug(f.slug); if (!s.ok) return { ok: false, reason: 'slug: ' + s.reason };
   const a = checkAddr(f.to); if (!a.ok) return { ok: false, reason: 'to: ' + a.reason };
   if (!TOKENS.includes(f.token)) return { ok: false, reason: 'token is one of ' + TOKENS.join(', ') };
@@ -80,7 +82,7 @@ export function parseClaim(text) {
 export function parseConsent(text, parent) {
   const p = parseLines(text, CONSENT_SPEC, CONSENT_FIELDS, true); if (!p.ok) return p;
   const f = p.fields;
-  if (!JAM_RE.test(f.jam)) return { ok: false, reason: 'jam is a date YYYY-MM-DD' };
+  if (!JAM_RE.test(f.jam)) return { ok: false, reason: JAM_WHY };
   const s = checkSlug(f.slug); if (!s.ok) return { ok: false, reason: 'slug: ' + s.reason };
   if (f.name !== f.slug + '.' + parent) return { ok: false, reason: 'name is not ' + f.slug + '.' + parent };
   const a = checkAddr(f.by); if (!a.ok) return { ok: false, reason: 'by: ' + a.reason };

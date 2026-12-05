@@ -8,10 +8,16 @@
 //   signing: personal_sign with params [message as hex UTF-8, address] (EIP-191; as the kit's gift-rail demo-wallet handles it) — the texts are built by
 //   js/claims.mjs, a byte-identical copy of packages/busker/claims.mjs (the Worker verifies with the same file), and checked locally before they are sent.
 // Every string from a wallet or the network is shown with textContent, never as markup.
-import { claimText, consentText, recoverPersonalSign } from './js/claims.mjs';
-import { checkSlug, checksum } from './js/fields.mjs';
+// ?jam= is taken ONLY when it is a rehearsal id (js/fields.mjs pageJam, sysadmin 5 Dec 2026): a link can point this page at practice books, never at
+//   another jam day's; anything else keeps the page's own jam (the config below). A rehearsal says so at the top and is never paid (payout.mjs refuses it).
+// the modules load by version too (the page names claim.js?v=…; a browser keeps .mjs files ≤ 10 min, the edge keeps .js files): one version, one set of rules
+import { claimText, consentText, recoverPersonalSign } from './js/claims.mjs?v=20261205-rehearsal';
+import { checkSlug, checksum, pageJam, isRehearsal } from './js/fields.mjs?v=20261205-rehearsal';
 
-const CFG = JSON.parse(document.getElementById('claim-config').textContent);
+const q = new URLSearchParams(location.search);
+const CFG0 = JSON.parse(document.getElementById('claim-config').textContent);
+const CFG = { ...CFG0, jam: pageJam(q.get('jam'), CFG0.jam) };
+const REHEARSAL = isRehearsal(CFG.jam);
 const $ = (id) => document.getElementById(id);
 const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const TOKENS = ['USDC', 'ETH', 'cbBTC', 'DAI'];
@@ -29,13 +35,14 @@ const env = (() => {
 })();
 const nameOf = (p) => { try { if (window.OWH && OWH.nameOf) return OWH.nameOf(p); } catch { /* */ } return 'your wallet'; };
 
-const q = new URLSearchParams(location.search);
 const S = {
   wallets: [], provider: null, wname: '', account: null, left: false, busy: false,
   nonce: UUID4.test(q.get('n') || '') ? q.get('n') : uuid4(),
   pending: null, // a signed payload not yet acknowledged by the books (resent as is: the Worker answers `again`)
 };
 $('min-min').textContent = CFG.min_minutes;
+if (REHEARSAL) { $('rehearsal-id').textContent = CFG.jam; $('rehearsal').hidden = false; $('books-link').href = '../books/?jam=' + encodeURIComponent(CFG.jam); }
+const PAYS = REHEARSAL ? 'a rehearsal is never paid' : 'BuskerBot pays within ~10 min after the jam';
 $('slug-suffix').textContent = '.' + CFG.parent;
 if (q.get('slug')) $('slug').value = q.get('slug').toLowerCase().slice(0, 32);
 if (TOKENS.includes(q.get('token'))) { const t = document.querySelector('input[name=token][value="' + q.get('token') + '"]'); if (t && !t.disabled) t.checked = true; } // a token that is not open tonight is never pre-picked from a link
@@ -56,6 +63,7 @@ function syncUrl() {
   const u = new URL(location.href);
   const s = $('slug').value; if (s) u.searchParams.set('slug', s); else u.searchParams.delete('slug');
   u.searchParams.set('token', token()); u.searchParams.set('n', S.nonce);
+  if (REHEARSAL) u.searchParams.set('jam', CFG.jam); else u.searchParams.delete('jam'); // an ignored ?jam= never travels on in a wallet link
   history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   return u.toString();
 }
@@ -160,7 +168,7 @@ async function sign() {
     if (r.status === 200 && r.json.ok) {
       S.pending = null;
       $('r-id').textContent = String(r.json.claim_id || '').slice(0, 66);
-      $('r-line').textContent = r.json.status === 'bound' ? '✅ BuskerBot pays within ~10 min after the jam — your equal share, to ' + short(payloadTo(payload)) + ', in ' + payloadToken(payload) + ' on Base.' : '⏳ Your claim waits for a human yes because your wallet is new: read the last 4 characters of your address (' + S.account.slice(-4) + ') to Shaka. Once he binds it, BuskerBot pays within ~10 min after the jam.';
+      $('r-line').textContent = r.json.status === 'bound' ? (REHEARSAL ? '✅ bound — in the rehearsal books, to ' + short(payloadTo(payload)) + ' (' + PAYS + ').' : '✅ BuskerBot pays within ~10 min after the jam — your equal share, to ' + short(payloadTo(payload)) + ', in ' + payloadToken(payload) + ' on Base.') : '⏳ Your claim waits for a human yes because your wallet is new: read the last 4 characters of your address (' + S.account.slice(-4) + ') to Shaka. Once he binds it, ' + (REHEARSAL ? 'it is bound (' + PAYS + ').' : 'BuskerBot pays within ~10 min after the jam.');
       const seat = !!payload.consent; $('r-seat').hidden = !seat; $('r-cmd').hidden = !seat;
       if (seat) { const slug = payload.message.match(/\nslug: (.*)\n/)[1]; $('r-seat-name').textContent = slug + '.' + CFG.parent; $('r-cmd').textContent = 'ohana artist add ' + slug + ' --addr ' + S.account + ' --dry-run'; }
       $('result').hidden = false; say(r.json.again ? '✅ already in the books (the same signed claim)' : '✅ in the books');
@@ -186,7 +194,7 @@ async function check() {
   const r = await post('/claim-status?jam=' + encodeURIComponent(CFG.jam) + '&nonce=' + encodeURIComponent(S.nonce));
   if (r.status !== 200) { $('back-status').textContent = '⚠️ could not reach the books — try again in a moment'; return; }
   if (!r.json.found) { $('back-status').textContent = 'not in the books yet — finish signing inside your wallet app, then check again'; return; }
-  $('back-status').textContent = r.json.status === 'paid' ? '✅ paid — see the books' : r.json.status === 'bound' ? '✅ in the books — BuskerBot pays within ~10 min after the jam' : r.json.status === 'pending_bind' ? '⏳ in the books — waiting for a human yes (your wallet is new)' : 'in the books (' + String(r.json.status).slice(0, 30) + ')';
+  $('back-status').textContent = r.json.status === 'paid' ? '✅ paid — see the books' : r.json.status === 'bound' ? '✅ in the books — ' + PAYS : r.json.status === 'pending_bind' ? '⏳ in the books — waiting for a human yes (your wallet is new)' : 'in the books (' + String(r.json.status).slice(0, 30) + ')';
 }
 
 // wallets: EIP-6963 first (every wallet that announces, in the order it announces), then the legacy injected provider
