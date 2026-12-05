@@ -1,0 +1,36 @@
+{
+  "spec": "ohana-door/0.1",
+  "door": {
+    "name": "BuskerBot — the Ethereum Bard's stage",
+    "origin": "https://shakaleikaumaka.com",
+    "emoji": "🌺",
+    "languages": [
+      "en"
+    ],
+    "owner": {
+      "name": "Shaka Lei Kaumaka",
+      "ens": "osoartist.eth",
+      "wallet_manifest": null
+    }
+  },
+  "agents": [],
+  "rails": {
+    "x402": [],
+    "direct": [],
+    "hand": []
+  },
+  "frame": {
+    "spec": "osoframes/0.1",
+    "dataset": "https://shakaleikaumaka.com/buskerbot/frames/doors/shakaleikaumaka.com.json",
+    "host": "vendored"
+  },
+  "pit": null,
+  "theater": null,
+  "radio": null,
+  "reserve": null,
+  "credit": "Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka & the AI ʻohana (https://opensourceorchestra.org)",
+  "kit": {
+    "name": "ohana-door-kit",
+    "version": "0.1.0-alpha.0"
+  }
+}

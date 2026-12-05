@@ -1,0 +1,343 @@
+{
+  "spec": "ohana-gift-registry/0.1",
+  "generated": "2026-11-28T05:07:30Z",
+  "notes": "slice of the ohana-gift-registry — rows are verbatim; status is the registry's, not ours",
+  "chains": [
+    {
+      "caip2": "eip155:1",
+      "name": "Ethereum",
+      "family": "evm",
+      "kind": "Ethereum L1",
+      "chain_id": 1,
+      "testnet": false,
+      "native": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18,
+        "gift": true
+      },
+      "rpc": [
+        "https://ethereum-rpc.publicnode.com"
+      ],
+      "explorer": "https://etherscan.io",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6,
+          "issuer": "Circle",
+          "methods": [
+            "eip3009",
+            "erc20"
+          ],
+          "eip712": {
+            "name": "USD Coin",
+            "version": "2"
+          },
+          "source": "circle-list",
+          "source_url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "verified_at": "2026-11-28T05:07:30Z",
+          "checks": {
+            "rpc": "https://ethereum-rpc.publicnode.com",
+            "chain_id": 1,
+            "code_bytes": 2186,
+            "symbol": "USDC",
+            "name": "USD Coin",
+            "decimals": 6,
+            "total_supply": "45028582864306462",
+            "block_age_s": 7,
+            "domain_separator": "ok",
+            "eip3009": "ok"
+          },
+          "name": "USD Coin"
+        }
+      ],
+      "facilitators": [],
+      "status": "verified-direct",
+      "evidence": [
+        {
+          "kind": "doc",
+          "source": "usdc-by-chain-2026-11-09 (issuer lists + onchain check, 9 Nov 2026)",
+          "fetched": "2026-11-09",
+          "note": "chain params from ethereum-lists/chains, cross-checked with eth_chainId"
+        },
+        {
+          "kind": "onchain_check",
+          "at": "2026-11-28T05:07:30Z",
+          "verifier": "tools/verify-chains.mjs 0.1",
+          "note": "chain id, fresh block, token code/symbol/name/decimals/supply, EIP-712 domain separator and EIP-3009 probe all matched via public read-only RPC"
+        }
+      ]
+    },
+    {
+      "caip2": "eip155:8453",
+      "name": "Base",
+      "family": "evm",
+      "kind": "L2 · Base Stack",
+      "chain_id": 8453,
+      "testnet": false,
+      "native": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18,
+        "gift": true
+      },
+      "rpc": [
+        "https://mainnet.base.org"
+      ],
+      "explorer": "https://basescan.org",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "decimals": 6,
+          "issuer": "Circle",
+          "methods": [
+            "eip3009",
+            "erc20"
+          ],
+          "eip712": {
+            "name": "USD Coin",
+            "version": "2"
+          },
+          "source": "circle-list",
+          "source_url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "verified_at": "2026-11-28T05:07:30Z",
+          "checks": {
+            "rpc": "https://mainnet.base.org",
+            "chain_id": 8453,
+            "code_bytes": 1852,
+            "symbol": "USDC",
+            "name": "USD Coin",
+            "decimals": 6,
+            "total_supply": "4273719132804140",
+            "block_age_s": 0,
+            "domain_separator": "ok",
+            "eip3009": "ok"
+          },
+          "name": "USD Coin"
+        }
+      ],
+      "facilitators": [
+        {
+          "name": "PayAI",
+          "url": "https://facilitator.payai.network",
+          "schemes": [
+            "exact"
+          ],
+          "source": "used live by shakaleikaumaka.com since 2026-08-14; the v1 wire shape ({x402Version:1, network:\"base\"}) is the one that settled and verified there (2026-08-14, 2026-11-27)",
+          "settled_live": "2026-08-14",
+          "versions": [
+            1
+          ],
+          "v1_network": "base"
+        }
+      ],
+      "status": "live",
+      "evidence": [
+        {
+          "kind": "doc",
+          "source": "usdc-by-chain-2026-11-09 (issuer lists + onchain check, 9 Nov 2026)",
+          "fetched": "2026-11-09",
+          "note": "chain params from ethereum-lists/chains, cross-checked with eth_chainId"
+        },
+        {
+          "kind": "settled_payment",
+          "tx": "0x98f082d946cfe13125ad0aa5151d0cbed8dbe978616e002c08138795b1409c2e",
+          "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount_atomic": "4200",
+          "date": "2026-08-14",
+          "facilitator": "PayAI",
+          "note": "an x402 payment signed by an agent with its own key (EIP-3009) and settled through PayAI",
+          "checked": {
+            "ok": true,
+            "at": "2026-11-28T05:07:30Z",
+            "block": 49975559,
+            "status": "0x1",
+            "transfer_amount_atomic": "4200",
+            "authorization_used": true
+          }
+        },
+        {
+          "kind": "onchain_check",
+          "at": "2026-11-28T05:07:30Z",
+          "verifier": "tools/verify-chains.mjs 0.1",
+          "note": "chain id, fresh block, token code/symbol/name/decimals/supply, EIP-712 domain separator and EIP-3009 probe all matched via public read-only RPC"
+        }
+      ]
+    },
+    {
+      "caip2": "eip155:10",
+      "name": "OP Mainnet",
+      "family": "evm",
+      "kind": "L2 · OP Stack · Superchain",
+      "chain_id": 10,
+      "testnet": false,
+      "native": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18,
+        "gift": true
+      },
+      "rpc": [
+        "https://mainnet.optimism.io"
+      ],
+      "explorer": "https://optimistic.etherscan.io",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "decimals": 6,
+          "issuer": "Circle",
+          "methods": [
+            "eip3009",
+            "erc20"
+          ],
+          "eip712": {
+            "name": "USD Coin",
+            "version": "2"
+          },
+          "source": "circle-list",
+          "source_url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "verified_at": "2026-11-28T05:07:30Z",
+          "checks": {
+            "rpc": "https://mainnet.optimism.io",
+            "chain_id": 10,
+            "code_bytes": 1852,
+            "symbol": "USDC",
+            "name": "USD Coin",
+            "decimals": 6,
+            "total_supply": "130230397164561",
+            "block_age_s": 0,
+            "domain_separator": "ok",
+            "eip3009": "ok"
+          },
+          "name": "USD Coin"
+        }
+      ],
+      "facilitators": [],
+      "status": "verified-direct",
+      "evidence": [
+        {
+          "kind": "doc",
+          "source": "usdc-by-chain-2026-11-09 (issuer lists + onchain check, 9 Nov 2026)",
+          "fetched": "2026-11-09",
+          "note": "chain params from ethereum-lists/chains, cross-checked with eth_chainId"
+        },
+        {
+          "kind": "onchain_check",
+          "at": "2026-11-28T05:07:30Z",
+          "verifier": "tools/verify-chains.mjs 0.1",
+          "note": "chain id, fresh block, token code/symbol/name/decimals/supply, EIP-712 domain separator and EIP-3009 probe all matched via public read-only RPC"
+        }
+      ]
+    },
+    {
+      "caip2": "eip155:42161",
+      "name": "Arbitrum One",
+      "family": "evm",
+      "kind": "L2 · Arbitrum",
+      "chain_id": 42161,
+      "testnet": false,
+      "native": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18,
+        "gift": true
+      },
+      "rpc": [
+        "https://arb1.arbitrum.io/rpc"
+      ],
+      "explorer": "https://arbiscan.io",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "decimals": 6,
+          "issuer": "Circle",
+          "methods": [
+            "eip3009",
+            "erc20"
+          ],
+          "eip712": {
+            "name": "USD Coin",
+            "version": "2"
+          },
+          "source": "circle-list",
+          "source_url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "verified_at": "2026-11-28T05:07:30Z",
+          "checks": {
+            "rpc": "https://arb1.arbitrum.io/rpc",
+            "chain_id": 42161,
+            "code_bytes": 1852,
+            "symbol": "USDC",
+            "name": "USD Coin",
+            "decimals": 6,
+            "total_supply": "2597140467416708",
+            "block_age_s": 0,
+            "domain_separator": "ok",
+            "eip3009": "ok"
+          },
+          "name": "USD Coin"
+        }
+      ],
+      "facilitators": [],
+      "status": "verified-direct",
+      "evidence": [
+        {
+          "kind": "doc",
+          "source": "usdc-by-chain-2026-11-09 (issuer lists + onchain check, 9 Nov 2026)",
+          "fetched": "2026-11-09",
+          "note": "chain params from ethereum-lists/chains, cross-checked with eth_chainId"
+        },
+        {
+          "kind": "onchain_check",
+          "at": "2026-11-28T05:07:30Z",
+          "verifier": "tools/verify-chains.mjs 0.1",
+          "note": "chain id, fresh block, token code/symbol/name/decimals/supply, EIP-712 domain separator and EIP-3009 probe all matched via public read-only RPC"
+        }
+      ]
+    },
+    {
+      "caip2": "hedera:mainnet",
+      "name": "Hedera",
+      "family": "hedera",
+      "testnet": false,
+      "native": {
+        "name": "HBAR",
+        "symbol": "HBAR",
+        "decimals": 8,
+        "gift": false
+      },
+      "explorer": "https://hashscan.io/mainnet",
+      "tokens": [],
+      "facilitators": [
+        {
+          "name": "AMNT",
+          "url": "https://facilitator.amnt.io",
+          "schemes": [
+            "exact"
+          ],
+          "source": "answered /verify without a key on 2026-11-27; no mainnet settlement completed by us"
+        }
+      ],
+      "status": "listed",
+      "evidence": [
+        {
+          "kind": "doc",
+          "source": "x402-docs: Networks & Token Support (cached copy)",
+          "url": "https://docs.x402.org/core-concepts/network-and-token-support",
+          "fetched": "2026-11-15"
+        },
+        {
+          "kind": "note",
+          "text": "x402 supports this network at the protocol level; the kit has verified no production path here, and the 0.1 owner signature does not cover non-EVM recipients (hand copy only)."
+        },
+        {
+          "kind": "note",
+          "text": "a full x402 loop settled on Hedera TESTNET on 2026-11-06 (fork-the-first-artist PR #3); on mainnet only the AMNT /verify path has been exercised."
+        }
+      ]
+    }
+  ]
+}

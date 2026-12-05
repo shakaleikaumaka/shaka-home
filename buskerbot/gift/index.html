@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give · BuskerBot — the Ethereum Bard's stage</title>
+<style>
+  body { margin: 0; background: #f7f3ec; color: #2a2233; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
+  a { color: #7a2f6b; }
+  button { min-height: 44px; padding: 8px 18px; font: inherit; background: #2a2233; color: #f7f3ec; border: 0; border-radius: 10px; cursor: pointer; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: #5d5468; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Give to Shaka Lei Kaumaka</h1>
+  <p>Gifts go straight from your wallet to Shaka Lei Kaumaka's own wallet. Nobody in between holds anything, and nothing is stored about you. Nothing connects until you press the button.</p>
+  <p><button id="give" type="button">Give</button></p>
+  <noscript><p>This page needs JavaScript to open the card. The owner's wallet manifest is at <a href="../artist.json">artist.json</a>.</p></noscript>
+  <p><a href="/buskerbot/">Back to BuskerBot — the Ethereum Bard's stage</a></p>
+  <footer>Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (https://opensourceorchestra.org)</footer>
+</main>
+<script type="module">
+  import { mount } from './rail.js';
+  const here = new URL('.', location.href);
+  mount({ registryUrl: new URL('chains.json', here).href, walletsUrl: new URL("../artist.json", here).href, anchor: '#give', friends: { base: new URL('friends/', here).href } /* every wallet with its friend: loaded when the visitor taps Give, from this door's own copy */ });
+</script>
+<!-- ohana:frame:start v0.1 -->
+<script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/shakaleikaumaka.com.json" defer></script>
+<!-- ohana:frame:end -->
+</body>
+</html>

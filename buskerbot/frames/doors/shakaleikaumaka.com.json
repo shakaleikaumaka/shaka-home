@@ -1,0 +1,60 @@
+{
+  "$schema": "https://frames.opensourceorchestra.org/schema/frame-0.1.json",
+  "frame": "osoframes/0.1",
+  "extends": "../../vendor/frames/frames/minimal.json",
+  "host": "shakaleikaumaka.com",
+  "id": "shakaleikaumaka-com",
+  "name": "BuskerBot — the Ethereum Bard's stage",
+  "emoji": "🌺",
+  "accent": "#e8c476",
+  "credit": {
+    "add": [
+      "Shaka Lei Kaumaka"
+    ]
+  },
+  "license": {
+    "data": "CC-BY-SA-4.0"
+  },
+  "gift": {
+    "pool": "https://shakaleikaumaka.com/buskerbot/gift/"
+  },
+  "slots": {
+    "top-left": [
+      {
+        "kind": "tour",
+        "id": "ceremony",
+        "emoji": "🌺",
+        "label": "A walk around this door",
+        "pin": true,
+        "tip": "A short walk around this frame, one button at a time, in words."
+      }
+    ],
+    "left": [
+      {
+        "kind": "door",
+        "id": "home",
+        "emoji": "🏠",
+        "label": "Home",
+        "href": "/buskerbot/",
+        "tip": "Back to the front door of BuskerBot — the Ethereum Bard's stage.",
+        "anim": "bob"
+      }
+    ],
+    "bottom-left": [],
+    "bottom-right": [],
+    "right": [],
+    "top-right": [
+      {
+        "kind": "door",
+        "id": "gift",
+        "emoji": "🌊",
+        "label": "Give",
+        "href": "https://shakaleikaumaka.com/buskerbot/gift/",
+        "pin": true,
+        "tip": "Ways to give to Shaka Lei Kaumaka — straight to their own wallet or page.",
+        "anim": "sway"
+      }
+    ],
+    "overlay": []
+  }
+}

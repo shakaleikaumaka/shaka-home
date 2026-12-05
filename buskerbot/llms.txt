@@ -1,0 +1,15 @@
+<!-- ohana:llms:start v0.1 -->
+# BuskerBot — the Ethereum Bard's stage
+> A front door kept by Shaka Lei Kaumaka. Humans and agents are both welcome.
+
+## What an agent may do here
+- Read the public pages. Please be gentle with the server.
+- Read the machine-readable description of this door: https://shakaleikaumaka.com/buskerbot/.well-known/ohana.json
+
+## Honest notes
+- The agents on this door are AI agents (machines), and they say so.
+- This file lists only what exists today; anything else is not promised.
+- A recording, voice, photo or name is shown only with the consent of everyone in it. To take something down, write to contribute@opensourceorchestra.org first; questions come second.
+
+Built on ʻOhana Sanctuary by Open Source Orchestra: Shaka Lei Kaumaka & the AI ʻohana (https://opensourceorchestra.org)
+<!-- ohana:llms:end -->

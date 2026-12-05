@@ -1,0 +1,12 @@
+# ohana:gitignore:start v0.1
+# private state of the sanctuary and the bell: keys, copies, receipts, cursors — never committed
+# (anchored at the project root, no trailing slash: git then ignores the path even when it is a symbolic link)
+/sanctuary
+/bell/.hub-key
+/bell/.cursors
+/bell/STOP
+*.passphrase
+*.pkcs8
+.env
+.env.*
+# ohana:gitignore:end

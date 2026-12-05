@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana */
+/* BuskerBot — the Ethereum Bard's stage · one page, everything in flow (law L9: nothing floats over words), big type, 3 taps to gift. */
+:root { --bg: #14110f; --bg2: #1f1a16; --card: #26201b; --ink: #f7efe2; --dim: #c9bba6; --gold: #e8c476; --sea: #5fb3c6; --ok: #7ad38f; --warn: #f0a35e; --line: #3a312a; --r: 18px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 960px; margin: 0 auto; padding: 0 16px 160px; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .4em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 7vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); }
+p { margin: 0 0 1em; }
+a { color: var(--gold); }
+button { font: inherit; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--gold); background: var(--gold); color: #1a1408; font-weight: 700; font-size: 1.1rem; cursor: pointer; text-decoration: none; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.08); outline: 3px solid var(--sea); outline-offset: 2px; }
+.btn--ghost { background: transparent; color: var(--gold); }
+.btn[disabled] { opacity: .55; cursor: wait; }
+.x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--dim); font-size: 1.1rem; cursor: pointer; }
+.x:hover, .x:focus-visible { color: var(--ink); outline: 2px solid var(--sea); }
+.dim { color: var(--dim); }
+.small { font-size: .92rem; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; word-break: break-all; }
+
+/* hero — the Bard busking, drawn (no photo of anyone) */
+.hero { text-align: center; padding: 20px 0 8px; }
+.hero svg { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 14px; aspect-ratio: 16 / 9; border-radius: var(--r); background: radial-gradient(ellipse at 50% 20%, #3b2a3d 0%, #1b1520 55%, #0f0c10 100%); }
+.hero .lead { font-size: clamp(1.1rem, 3.5vw, 1.35rem); max-width: 40em; margin: 0 auto 14px; }
+.machine { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--dim); font-size: .95rem; }
+.sway { transform-origin: 50% 100%; animation: sway 4.2s ease-in-out infinite; }
+.bob { animation: bob 3.4s ease-in-out infinite; }
+.note { animation: rise 5s linear infinite; opacity: 0; }
+.note:nth-child(2) { animation-delay: 1.6s; } .note:nth-child(3) { animation-delay: 3.2s; }
+.blink { animation: blink 5.5s steps(1) infinite; transform-origin: center; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 85% { opacity: .2; } 100% { opacity: 0; transform: translateY(-70px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 94%, 98% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .sway, .bob, .note, .blink { animation: none; } .note { opacity: .7; } }
+
+/* menu — three cards, big, one tap each */
+.menu { margin-top: 28px; }
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; list-style: none; padding: 0; margin: 0 0 14px; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { position: relative; width: 100%; text-align: left; padding: 20px 20px 18px; border-radius: var(--r); background: var(--card); border: 2px solid var(--line); color: var(--ink); cursor: pointer; display: grid; gap: 6px; min-height: 150px; }
+.card:hover, .card:focus-visible { border-color: var(--gold); outline: none; }
+.card[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,196,118,.25) inset; }
+.card .em { font-size: 2.2rem; line-height: 1; }
+.card .nm { font-size: 1.35rem; font-weight: 800; }
+.card .pr { font-size: 1.6rem; font-weight: 900; color: var(--gold); }
+.card .ln { color: var(--dim); font-size: 1rem; }
+.custom { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.custom input { font: inherit; font-size: 1.2rem; width: 9em; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg2); color: var(--ink); }
+
+/* the gift card — in flow, opens under the menu */
+.gift { position: relative; margin-top: 18px; padding: 22px 20px 20px; border-radius: var(--r); background: var(--bg2); border: 2px solid var(--gold); }
+.gift[hidden] { display: none; }
+.gift h2 { padding-right: 48px; }
+.pickwrap { margin-top: 8px; }
+.say { min-height: 1.5em; margin: 10px 0 0; color: var(--ink); }
+.say b { color: var(--ok); }
+.will { display: grid; gap: 14px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 640px) { .will { grid-template-columns: 180px 1fr; } }
+.will ol { margin: 0 0 12px; padding-left: 1.3em; }
+.will li { margin: 0 0 6px; }
+.friend-big { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--dim); font-size: .95rem; text-align: center; }
+textarea.note-in { font: inherit; width: 100%; min-height: 72px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+
+/* live counter */
+.counter { margin-top: 36px; padding: 22px 20px; border-radius: var(--r); background: var(--card); border: 2px solid var(--line); }
+.stats { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin: 14px 0; }
+@media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+.stat { padding: 14px 16px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+.stat .n { font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1.1; }
+.stat .l { color: var(--dim); font-size: .95rem; }
+.lines { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.lines li { padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: .95rem; }
+footer p { margin: 0 0 .6em; }
+
+/* wallet-friends picker + friends: the kit's own styles are injected by friends.mjs (id wf-style); a few stage-side tweaks */
+.wf-picker { position: relative; }
+.wf-picker-title { color: var(--ink); }
