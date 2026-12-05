@@ -160,7 +160,7 @@
     if (!cap) return;
     if (name === 'desk') { cap.textContent = deskCap; return; }
     var label = NAME[name] || (current && current.label) || name;
-    cap.textContent = (EMOJI[name] || '') + ' ' + label + ' — the small code still gifts the Bard from any wallet. Keys 1–6 or the frame\'s doors change the scene.';
+    cap.textContent = (EMOJI[name] || '') + ' ' + label + ' — the small code still gifts the artists and the Bard from any wallet, shared equally among the day\'s artists. Keys 1–6 or the frame\'s doors change the scene.';
   }
   function go(name) {
     if (SCENES.indexOf(name) < 0) name = 'desk';

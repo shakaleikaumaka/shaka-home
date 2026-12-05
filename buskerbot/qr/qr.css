@@ -142,6 +142,10 @@ body.scene-live footer { padding-top: 14px; padding-bottom: 10px; border-top: 0;
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--mango); background: var(--mango); color: #1d1a2b; font-weight: 700; font-size: 1.1rem; cursor: pointer; text-decoration: none; }
 .btn:hover, .btn:focus-visible { filter: brightness(1.08); outline: 3px solid var(--sea); outline-offset: 2px; }
 .btn--vibes { background: var(--hibiscus); border-color: var(--hibiscus); color: #fff; }
+/* the split + how to join it (Shaka's word, 5 Dec 2026, 23:33 BKK: "gift the artists and the Bard … show the split and how you can join it") */
+.split-join { max-width: 40em; margin: 16px auto 6px; padding: 10px 18px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); text-align: left; }
+.split-join p { margin: 6px 0; }
+@media (max-width: 699px) { .split-join { padding: 8px 10px; font-size: 1rem; } }   /* phones: the words keep their 52 px gutters; the box gives back its own */
 .machine { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--dim); font-size: .95rem; }
 footer { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 18px; color: var(--dim); font-size: .95rem; }
 
