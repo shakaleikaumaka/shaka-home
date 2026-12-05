@@ -9,7 +9,10 @@
       "en"
     ],
     "dir": ".",
-    "base": "/buskerbot/"
+    "base": "/buskerbot/",
+    "ignore": [
+      "vibes/src"
+    ]
   },
   "owner": {
     "name": "Shaka Lei Kaumaka",

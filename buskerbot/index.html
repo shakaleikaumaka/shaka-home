@@ -13,6 +13,7 @@
 <meta name="description" content="Shaka Lei Kaumaka, the Ethereum Bard, busks. BuskerBot, a machine of the Open Source Orchestra ʻohana, takes the menu: song request, dedication, chord lesson — gifts in USDC on Base from any wallet, wallet to wallet, every gift a public line.">
 <meta name="theme-color" content="#FFF6E9">
 <link rel="stylesheet" href="assets/stage-v2.css">
+<link rel="stylesheet" href="vibes/vibes.css?v=0.1.0">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 </head>
 <body>
@@ -129,7 +130,7 @@
     <div class="hero-copy">
       <h1 id="h1">The Steward is busking</h1>
       <p class="lead">Playing along while <strong>Shaka</strong> plays — gift a <strong>song request</strong> or a <strong>dedication</strong>. Any wallet, wallet to wallet, every gift a public line.</p>
-      <p class="cta"><a class="btn" href="#give">🎁 Gift the music</a> <a class="btn btn--ghost" href="#flow">See where a gift goes ↓</a></p>
+      <p class="cta"><a class="btn" href="#give">🎁 Gift the music</a> <a class="btn btn--vibes" href="#vibes">💜 Send Shaka good vibes</a> <a class="btn btn--ghost" href="#flow">See where a gift goes ↓</a></p>
       <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana — it says so, and it holds nothing.</span></p>
       <p class="small dim">● LIVE means: live when Shaka plays; the page itself is always open.</p>
       <p class="rider-say" aria-live="off">🏄 “Give good vibes to Shaka so the wave keeps riding!”</p>
@@ -236,10 +237,49 @@
     <p class="small dim">Ledger line shape: <span class="mono">ohatag/0.1 &lt;kind&gt; sha256:&lt;64 hex&gt;</span> — ≤ 128 bytes, readable on HashScan without our software. A gift line uses kind <span class="mono">gift</span> over the hash of its ledger row.</p>
   </section>
 
-  <section class="vibes card-box" id="vibes" aria-labelledby="h-vibes">
-    <h2 id="h-vibes">Send Shaka good vibes 💜</h2>
-    <p>Letters, voice and video notes (coming within the hour).</p>
-  </section>
+  <!-- THE VIBES BOX — section from the good-vibes lane (vibes/src/section.html), wired 5 Dec 2026; nothing connects before a tap (L10); in flow (L9). -->
+<section> into the stage page (deploy/buskerbot/index.html) between the menu and the counter,
+     and the two tags from TAGS.html before </main>'s closing scripts. Everything is in flow (law L9); nothing connects
+     before a tap (law L10); machines say so (law L7). Words CC BY-SA 4.0 · vibes.js GPL-3.0-or-later. -->
+<section class="vibes card-box" id="vibes" aria-labelledby="h-vibes" data-endpoint="https://good-vibes.shakaverse.workers.dev">
+  <h2 id="h-vibes">Send Shaka good vibes 💜</h2>
+  <p class="dim">Money is one gift; words are another. Write him a letter, record a voice note or a short video note. It lands in his private inbox, nothing is published.</p>
+  <p><span class="chip chip--machine">🤖 The vibes box is kept by machines of the Open Source Orchestra ʻohana — they carry your note, they never read it aloud, publish it or answer in Shaka's name.</span></p>
+  <div class="vibes-pick" role="group" aria-label="what kind of good vibes">
+    <button class="vibe-btn" type="button" data-kind="letter"><span class="em">✍️</span><span class="nm">Write a letter</span><span class="ln">up to 2000 characters</span></button>
+    <button class="vibe-btn" type="button" data-kind="audio"><span class="em">🎙️</span><span class="nm">Record a voice note</span><span class="ln">up to 60 seconds</span></button>
+    <button class="vibe-btn" type="button" data-kind="video"><span class="em">🎥</span><span class="nm">Record a video note</span><span class="ln">up to 30 seconds</span></button>
+  </div>
+  <div class="vibe-box" id="vibe-box" hidden>
+    <button class="x" id="vibe-x" type="button" aria-label="close the vibes box" title="close">✕</button>
+    <h3 id="vibe-title">Your letter</h3>
+    <div id="vibe-letter" hidden>
+      <label for="vibe-text" class="small dim">Your words for Shaka (<span id="vibe-count">0</span>/2000)</label>
+      <textarea id="vibe-text" class="note-in vibe-text" maxlength="2000" rows="6" placeholder="Aloha Shaka…"></textarea>
+    </div>
+    <div id="vibe-rec" hidden>
+      <p class="small dim" id="vibe-rec-hint">Nothing is recorded until you tap. Your browser will ask for the microphone (and camera for video) — only then.</p>
+      <div class="row">
+        <button class="btn" id="vibe-rec-go" type="button">● Record</button>
+        <button class="btn btn--ghost" id="vibe-rec-stop" type="button" hidden>■ Stop</button>
+        <span class="vibe-timer mono" id="vibe-timer" aria-live="off"></span>
+      </div>
+      <video id="vibe-live" class="vibe-media" hidden muted playsinline autoplay aria-label="camera preview"></video>
+      <div id="vibe-preview" hidden>
+        <p class="small dim">Listen or watch it back. Happy with it? Send it. Not yet? Record again.</p>
+        <audio id="vibe-audio" class="vibe-media" controls hidden></audio>
+        <video id="vibe-video" class="vibe-media" controls playsinline hidden></video>
+        <div class="row"><button class="btn btn--ghost" id="vibe-again" type="button">↺ Record again</button></div>
+      </div>
+    </div>
+    <label for="vibe-name" class="small dim">Your first name (optional)</label>
+    <input id="vibe-name" class="vibe-name" type="text" maxlength="40" autocomplete="given-name" placeholder="first name, or leave empty">
+    <label class="vibe-consent"><input type="checkbox" id="vibe-consent"> <span>This is my own message for Shaka; the ʻohana may keep it privately. Nothing is published.</span></label>
+    <p class="small dim">Private by default: your note goes to Shaka's own inbox and to nowhere else. No account, no wallet, no cookie. Please do not put passwords or keys in a note; a reply is not promised.</p>
+    <div class="row"><button class="btn" id="vibe-send" type="button" disabled>Send to Shaka</button></div>
+    <p class="say" id="vibe-say" aria-live="polite"></p>
+  </div>
+</section>
 
   <footer>
     <p><strong>Gifts are gifts.</strong> No token of ours, no promised return, nothing held by us: USDC goes from your wallet to the Bard's address, 0x25965899f4600b3AA5362ee4f34be95E5E62c934 (osoartist.eth), the ʻohana's one address for every gift and the steward's share today.</p>
@@ -251,6 +291,7 @@
 <script src="assets/owh.js" defer></script>
 <script type="module" src="assets/stage.js"></script>
 <script type="module" src="assets/stage-v2.js"></script>
+<script src="vibes/vibes.js?v=0.1.0" defer></script>
 <script>
 // ʻŌlelo (lang.js) — the BUTTON LAW scar: only on screens ≥ 560 px, and only after the visitor's own touch (law L10: nothing connects before you act).
 (function () {
