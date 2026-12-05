@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your share · BuskerBot — the Ethereum Bard's stage</title>
+<meta name="description" content="Artists of the jam claim their equal share of the day's gifts: sign one short text with your wallet (no gas), BuskerBot pays from its own wallet after the jam. USDC on Base tonight.">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later (code) · words CC-BY-SA-4.0 · Copyright (C) 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana -->
+<link rel="stylesheet" href="../assets/stage-v2.css?v=20261205-shuffle24">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<style>
+  /* the claim card — MuShaKa's language (stage-v2.css vars); everything in flow (law L9: nothing covers a word or a button) */
+  main { max-width: 760px; }
+  .lead { font-size: clamp(1.05rem, 3.2vw, 1.25rem); max-width: 34em; }
+  .csteps { display: grid; gap: 16px; margin: 18px 0; padding: 0; list-style: none; } /* not the stage's .steps (a 5-column grid ≥ 820 px) */
+  .step h2 { font-size: clamp(1.25rem, 4.4vw, 1.6rem); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .step h2 .n { font-family: var(--mono); font-size: .8em; color: var(--coral); }
+  .field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; }
+  .field label { display: block; width: 100%; font-weight: 700; }
+  input[type=text] { font: 600 1.05rem/1.2 var(--mono); min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); flex: 1 1 180px; min-width: 0; max-width: 100%; }
+  input[type=text]:focus-visible { outline: 3px solid var(--ocean); outline-offset: 1px; }
+  .suffix { font: 700 1rem var(--mono); color: var(--dim); }
+  .hint { color: var(--dim); font-size: .95rem; margin: 4px 0 0; }
+  .bad { color: #B42318; font-weight: 700; }
+  .ok { color: var(--leaf); font-weight: 700; }
+  .wallets { display: grid; gap: 10px; margin: 10px 0; }
+  .wbtn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 16px; border-radius: 16px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 700 1.05rem var(--body); text-align: left; cursor: pointer; text-decoration: none; touch-action: manipulation; }
+  .wbtn:hover, .wbtn:focus-visible { border-color: var(--ocean); outline: 3px solid var(--ocean); outline-offset: 1px; }
+  .wbtn img, .wbtn .em { width: 32px; height: 32px; flex: none; border-radius: 8px; font-size: 26px; line-height: 32px; text-align: center; }
+  .wbtn small { display: block; font-weight: 500; color: var(--dim); font-size: .88rem; }
+  .connected { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 8px 0; padding: 12px 14px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+  .connected .mono { font-size: .95rem; }
+  fieldset { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; padding: 0; margin: 0 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .chips label:has(input:checked) { border-color: var(--teal); background: #E6F7F4; }
+  .chips label:has(input:disabled) { opacity: .6; cursor: not-allowed; background: var(--bg); }
+  .chips label:focus-within { outline: 3px solid var(--ocean); outline-offset: 1px; }
+  .chips input { width: 20px; height: 20px; margin: 0; accent-color: var(--teal); }
+  .chips small { font-weight: 500; color: var(--dim); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; border: 2px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
+  .consent:focus-within { outline: 3px solid var(--ocean); outline-offset: 1px; }
+  .consent input { width: 26px; height: 26px; flex: none; margin: 2px 0 0; accent-color: var(--teal); }
+  details { margin: 10px 0 0; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--ocean); }
+  pre.text { white-space: pre-wrap; word-break: break-all; font: .9rem/1.45 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 0; }
+  .go { width: 100%; }
+  .status { margin: 12px 0 0; font-weight: 700; min-height: 1.5em; }
+  .status:empty { display: none; }
+  .result { border: 3px solid var(--teal); }
+  .result[hidden], [hidden] { display: none !important; }
+  .cmd { font: .85rem/1.45 var(--mono); background: var(--navy); color: #fff; border-radius: 12px; padding: 12px; white-space: pre-wrap; word-break: break-all; }
+  .back { margin: 14px 0 0; padding: 14px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--line); }
+  footer { margin-top: 28px; font-size: .92rem; color: var(--dim); }
+  /* phones: the stage's frame keeps two small corner stacks at rest (left x 8–46 px from y 52; right x −57…−13 px, y 45–148): the header band and the
+     title stay clear of them, so nothing the visitor sees first sits under the frame (proof C, at rest) */
+  @media (max-width: 559px) { .top { min-height: 92px; align-items: flex-start; } .top .brand { max-width: calc(100% - 52px); } h1 { padding-right: 46px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">🏄 <em>BuskerBot</em> · claim your share</div>
+  </header>
+
+  <h1>Claim your share of today's gifts</h1>
+  <p class="lead">Played at the jam today? Every artist who played at least <b id="min-min">36.9</b> minutes and says yes to a seat on ENS gets an <b>equal share</b> of the gifts. You sign one short text with your wallet — signing is free: no gas, no transaction, nothing leaves your wallet.</p>
+  <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana. It keeps the books and pays from its own wallet after the jam. It never asks for your seed phrase.</span></p>
+  <p class="hint">USDC on Base tonight; other networks soon. Nothing on this page talks to any server until you press the sign button. The public books: <a href="../books/">📒 /buskerbot/books/</a></p>
+
+  <ol class="csteps">
+    <li class="step card-box" id="step-slug">
+      <h2><span class="n">1</span> Your name on the roster</h2>
+      <div class="field">
+        <label for="slug">Your slug — Shaka gives it to you at the jam</label>
+        <input type="text" id="slug" name="slug" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="e.g. tom" aria-describedby="slug-hint">
+        <span class="suffix" id="slug-suffix">.osoartist.eth</span>
+      </div>
+      <p class="hint" id="slug-hint">lower-case letters, digits and “-”.</p>
+    </li>
+
+    <li class="step card-box" id="step-wallet">
+      <h2><span class="n">2</span> Your wallet</h2>
+      <div id="w-found" hidden>
+        <p class="hint">Found in this browser — tap yours:</p>
+        <div class="wallets" id="w-list"></div>
+      </div>
+      <div id="w-phone" hidden>
+        <p><b>Open this page inside your wallet app.</b> It opens right here, with your slug kept; you sign inside the app.</p>
+        <div class="wallets" id="w-links"></div>
+        <p class="hint">New to wallets? Install MetaMask, create a wallet (write the secret words on paper, never type them on a website), then tap MetaMask above.</p>
+      </div>
+      <div id="w-desk" hidden>
+        <p><b>No wallet in this browser.</b> Open this page on your phone inside your wallet app (MetaMask, Coinbase Wallet, Rainbow …), or add a browser wallet and reload.</p>
+        <p class="mono" id="w-url"></p>
+      </div>
+      <div class="connected" id="w-conn" hidden>
+        <span>✅ connected</span><span class="mono" id="w-addr"></span><span class="hint" id="w-name"></span>
+      </div>
+      <fieldset id="to-set" hidden>
+        <legend>Where should BuskerBot send your share?</legend>
+        <div class="chips">
+          <label><input type="radio" name="to" value="self" checked> this wallet</label>
+          <label><input type="radio" name="to" value="other"> another address</label>
+        </div>
+        <div class="field" id="to-other" hidden>
+          <label for="to-addr">The address (0x…, as your wallet shows it)</label>
+          <input type="text" id="to-addr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="42" placeholder="0x…">
+        </div>
+        <p class="hint">A brand-new wallet? Keep “this wallet” — your claim waits for a human yes when your wallet is new, and only your own wallet can be bound to your slug.</p>
+      </fieldset>
+    </li>
+
+    <li class="step card-box" id="step-token">
+      <h2><span class="n">3</span> What you receive</h2>
+      <fieldset>
+        <legend>Token</legend>
+        <div class="chips" id="tokens">
+          <label><input type="radio" name="token" value="USDC" checked> USDC <small>the sure path tonight</small></label>
+          <label><input type="radio" name="token" value="ETH"> ETH</label>
+          <label><input type="radio" name="token" value="cbBTC"> cbBTC</label>
+          <label><input type="radio" name="token" value="DAI"> DAI</label>
+        </div>
+        <p class="hint">ETH, cbBTC and DAI: BuskerBot swaps your USDC share on Base through Uniswap before it sends. If that swap is not ready when it pays, it tells you and asks you to claim again in USDC — nothing is lost.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Network</legend>
+        <div class="chips">
+          <label><input type="radio" name="chain" value="base" checked> Base</label>
+          <label><input type="radio" name="chain" value="ethereum" disabled> Ethereum <small>soon, by bridge</small></label>
+          <label><input type="radio" name="chain" value="arbitrum" disabled> Arbitrum <small>soon, by bridge</small></label>
+          <label><input type="radio" name="chain" value="optimism" disabled> Optimism <small>soon, by bridge</small></label>
+        </div>
+      </fieldset>
+    </li>
+
+    <li class="step card-box" id="step-seat">
+      <h2><span class="n">4</span> Your seat on ENS</h2>
+      <label class="consent"><input type="checkbox" id="consent" checked> <span id="consent-line">I consent to a seat <span class="mono" id="seat-name">your-slug.osoartist.eth</span> — my name on the books</span></label>
+      <p class="hint">Today's rule counts artists who say yes here. Without it, your name never appears on the public books and the split does not count you. Your wallet signs this as a second short text (also free).</p>
+    </li>
+
+    <li class="step card-box" id="step-sign">
+      <h2><span class="n">5</span> Sign and send</h2>
+      <details id="texts">
+        <summary>the exact texts your wallet will show</summary>
+        <pre class="text" id="claim-text">(connect a wallet and type your slug first)</pre>
+        <pre class="text" id="consent-text" hidden></pre>
+      </details>
+      <p><button class="btn go" type="button" id="sign" disabled>✍️ sign my claim</button></p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </li>
+  </ol>
+
+  <section class="card-box result" id="result" hidden aria-live="polite">
+    <h2>🌺 Your claim is in the books</h2>
+    <p>claim id <span class="mono" id="r-id"></span></p>
+    <p id="r-line"></p>
+    <p id="r-seat" hidden>Your seat: the steward gives <span class="mono" id="r-seat-name"></span> by hand after the jam (Shaka's wallet signs the ENS record). For the steward, the dry run:</p>
+    <pre class="cmd" id="r-cmd" hidden></pre>
+    <p><a class="btn btn--ghost" href="../books/">📒 see the books</a></p>
+  </section>
+
+  <section class="back" id="back" hidden>
+    <p><b>Signed in your wallet app?</b> Your claim was sent from there. Check that it landed:</p>
+    <p><button class="btn btn--teal" type="button" id="check">🔎 did my claim land?</button></p>
+    <p class="status" id="back-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <p><strong>Gifts are gifts.</strong> No token of ours, no promised return. The gifts of the day sit in BuskerBot's own wallet until it pays the artists their equal shares; the public books show totals, a count, the share and who is paid — never a giver's address, never one gift's amount.</p>
+    <p>🤖 This page and BuskerBot are made by machines of the Open Source Orchestra ʻohana — they say so. Your signature is a text, not a payment; your seed phrase is never asked for, here or anywhere.</p>
+    <p>Words <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · design: MuShaKa 🎼's stage language. Something here should not be here? Write to <a href="mailto:contribute@opensourceorchestra.org">contribute@opensourceorchestra.org</a> — we take it down the same day. Built by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (<a href="https://opensourceorchestra.org">opensourceorchestra.org</a>).</p>
+  </footer>
+</main>
+<script type="application/json" id="claim-config">{"api": "https://busker-books.shakaverse.workers.dev", "jam": "2026-12-06", "parent": "osoartist.eth", "min_minutes": "36.9"}</script>
+<script src="../assets/owh.js" defer></script>
+<script type="module" src="claim.js"></script>
+<!-- ohana:frame:start v0.1 -->
+<script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/shakaleikaumaka.com.json" defer></script>
+<!-- ohana:frame:end -->
+</body>
+</html>

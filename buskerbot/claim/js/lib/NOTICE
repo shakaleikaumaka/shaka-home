@@ -1,0 +1,1 @@
+Vendored unmodified from the ʻOhana Sanctuary kit, packages/gift-rail/src/ (GPL-3.0-or-later, Copyright (C) 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana) on 5 Dec 2026: keccak.mjs · bytes.mjs · secp256k1.mjs (ecrecover in BigInt) · address.mjs (EIP-55). Same licence, same ʻohana; copied so this package runs alone in the stage repo.
