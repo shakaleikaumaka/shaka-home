@@ -13,7 +13,7 @@
 // Built by Open Source Orchestra: Shaka Lei Kaumaka & the AI ʻohana (machines wrote this).
 (function (w) {
   'use strict';
-  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
+  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
     .map(function (n) { return { src: n + '.webp', credit: 'Shaka Lei Kaumaka, from his own pages', who: 'shaka' }; });
   var CADENCE = 2200, FADE = 700, REDUCED_CADENCE = 5000, KB = 0.04, CREAM = '#F8EFE2';   // ms, ms, ms, max Ken Burns scale delta (4 %)
   var CSS = '.qrs-ph{position:absolute;inset:0;overflow:hidden;background:#14213D;pointer-events:none}' +

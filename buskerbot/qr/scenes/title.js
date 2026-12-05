@@ -14,7 +14,7 @@
   'use strict';
   var TITLES = ['Shaka Lei Kaumaka', 'the AI ʻohana', 'Open Source Orchestra'], WHO = ['shaka', 'ohana', 'orchestra'];
   var TITLE_MS = 2600, FADE = 700, REDUCED_TITLE_MS = 5200, DIM = 0.45, SAFE_BOTTOM = 200, CREAM = '#F8EFE2';
-  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'cannes-shaka-drums', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
+  var FALLBACK = ['shaka-uke-smile', 'shaka-live', 'portrait-shaka', 'shaka-uke-hands', 'circle-shaka']
     .map(function (n) { return { src: n + '.webp', credit: 'Shaka Lei Kaumaka, from his own pages', who: 'shaka' }; });
   var CSS = '@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/bricolage-grotesque-latin.woff2") format("woff2")}' +
     '@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2")}' +

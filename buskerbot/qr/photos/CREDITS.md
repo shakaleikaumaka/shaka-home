@@ -15,7 +15,6 @@ plus one more framing found on his home page. Source pages name no photographer 
 |---|---|---|---|
 | `shaka-uke-smile.webp` | Shaka smiling, playing ukulele in purple light | shakaleikaumaka.com (`assets/shaka-uke-smile.jpg`) | his own page, his own photo |
 | `shaka-live.webp` | Shaka playing guitar and singing with joy on an orchestra stage, in purple light | shakaleikaumaka.com (`assets/shaka-live.jpg`) | his own page |
-| `cannes-shaka-drums.webp` | Shaka barefoot on ukulele, jamming with a drummer amid a sea of cables and synths | shakaleikaumaka.com (`assets/cannes-shaka-drums.jpg`) | his own page |
 | `portrait-shaka.webp` | portrait | opensourceorchestra.org/learn/ | his own page |
 | `shaka-uke-hands.webp` | Close-up of hands on the ukulele fretboard, stage lights bokeh | shakaleikaumaka.com (`assets/shaka-uke-hands.jpg`) | his own page |
 | `circle-shaka.webp` | Shaka in the circle | opensourceorchestra.org/garden/circle/ | his own page |
@@ -35,8 +34,6 @@ card decision (KEEP / CHANGE) and a queue priority, **not** an album-photo yes, 
 
 | file | caption as the garden circle publishes it | source | licence / consent |
 |---|---|---|---|
-| `devcon8-aniket-stage-054.webp` | On the opening day's stage: tabla by Dhaivat Mehta and electric guitar by Aniket Gundewar, as the banner above them reads. (Devcon 8 · Music Sanctuary, Mandala Room frame 4) | https://opensourceorchestra.org/mandala-room/img/dc8-054-800.webp (`/mandala-room/#4`), byte-identical to the mirror, sha256 `654c621f…ccf9` | 📸 official Devcon 8 photos by the Devcon team's photographers (the Mandala Room's credit and takedown section); Aniket's yes (his "we" = him and Dhaivat; Dhaivat was not separately asked — the consent file notes this; the frame is already public on Aniket's card) |
-| `devcon8-aniket-tabla-053.webp` | Close-up of hands playing a pair of tabla drums; the player wears a purple kurta and sits cross-legged on a rug. (Devcon 8 · Music Sanctuary, Mandala Room frame 3) | https://opensourceorchestra.org/mandala-room/img/dc8-053-800.webp (`/mandala-room/#3`), sha256 `eb089232…22c55` | 📸 official Devcon 8 photos; no face in frame; Aniket's yes |
 
 The other 33 Mandala Room frames are published as shared circle memories with unnamed faces; the brief says "no other faces", so they are **not** in this pool.
 
@@ -74,3 +71,5 @@ the wallet-inspired friends carry that NOTICE's not-affiliated clause). Credit l
 
 No photo in this pool shows a guest, and no guest's name appears anywhere in it. The photos of Shaka are Shaka's; the Devcon frames are the Devcon
 team's photographers'; the drawings are CC BY-SA 4.0 by machines of the Open Source Orchestra ʻohana.
+
+_5 Dec 2026, 16:4xZ: three photos left the QR screen's pool until Shaka says "keep": one shows another musician (a drummer) whose yes we do not hold, and two show a tabla player covered only by another artist's "we". Takedown first, questions second._

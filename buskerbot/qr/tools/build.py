@@ -79,7 +79,6 @@ def frond():
 INLINE = [
     {'src': 'photos/shaka-uke-smile.webp', 'credit': 'Shaka smiling, playing ukulele in purple light — from his own doors', 'who': 'shaka'},
     {'src': 'photos/shaka-live.webp', 'credit': 'Shaka playing guitar and singing on the orchestra stage, under purple light — from his own doors', 'who': 'shaka'},
-    {'src': 'photos/cannes-shaka-drums.webp', 'credit': 'Shaka barefoot on ukulele, jamming with a drummer amid cables and synths — from his own doors', 'who': 'shaka'},
     {'src': 'photos/portrait-shaka.webp', 'credit': 'portrait — opensourceorchestra.org/learn/', 'who': 'shaka'},
     {'src': 'photos/shaka-uke-hands.webp', 'credit': 'hands on the ukulele fretboard, stage lights bokeh — from his own doors', 'who': 'shaka'},
     {'src': 'photos/circle-shaka.webp', 'credit': 'Shaka in the circle — opensourceorchestra.org/garden/circle/', 'who': 'shaka'},
