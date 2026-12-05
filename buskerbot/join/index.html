@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the split in 5 minutes · BuskerBot — the Ethereum Bard's stage</title>
+<meta name="description" content="Played at the jam? Five steps on your phone: learn the one rule of wallets with KuJo the fox, get MetaMask, keep your secret words on paper, claim your equal share, watch it arrive in USDC on Base.">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- words CC BY-SA 4.0 · code (join.js) GPL-3.0-or-later · Copyright (C) 2026 Shaka Lei Kaumaka & the Open Source Orchestra ʻohana · made by machines of the ʻohana (lane join, 5 Dec 2026) -->
+<!-- Sources, read 5 Dec 2026 (every link below answered HTTP 200 that day — REPORT.md):
+     · KuJo's lessons: lesson 2 = "The seed phrase — the master copy" (id l2), the scam test = id scam (end of lesson 3) on the KuJo door.
+     · MetaMask stores: https://metamask.io/download (301 → https://metamask.com/download) — its iOS and Android buttons are
+       https://link.metamask.io/home?sig_params=&sig=… → https://metamask.app.link/… which hands an iPhone https://apps.apple.com/app/id1438144202
+       and an Android phone https://play.google.com/store/apps/details?id=io.metamask (its browser_fallback_url).
+     · "Create a new wallet" → SRP or social login: https://support.metamask.io/start/creating-a-new-wallet/
+     · The hand-off: https://link.metamask.io/dapp/<host/path> (MetaMask's universal link; https://link.metamask.io/.well-known/apple-app-site-association
+       opens "/*" in io.metamask.MetaMask), as /buskerbot/claim/ itself builds it (claim.js links()).
+     · USDC on Base 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913: https://developers.circle.com/stablecoins/usdc-contract-addresses
+     · Token detection on Base + "Add custom token": https://support.metamask.io/manage-crypto/tokens/how-to-display-tokens-in-metamask/ -->
+<link rel="stylesheet" href="../assets/stage-v2.css?v=20261205-shuffle24">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<style>
+  /* join — MuShaKa's language (stage-v2.css vars); everything in flow (law L9: nothing covers a word or a button); no animation of our own */
+  main { max-width: 760px; }
+  .lead { font-size: clamp(1.05rem, 3.2vw, 1.25rem); max-width: 34em; }
+  .jsteps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 18px 0; padding: 0; list-style: none; } /* not the stage's .steps (a 5-column grid ≥ 820 px); minmax(0,1fr): a card never grows wider than the phone */
+  .jstep { min-width: 0; }
+  .jstep h2 { font-size: clamp(1.3rem, 4.6vw, 1.7rem); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .jstep h2 .jn { font-family: var(--mono); font-size: .8em; color: var(--coral); }
+  .jstep h2 small { font: 700 .9rem var(--mono); color: var(--dim); }
+  .jstep .btn { text-decoration: none; text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; touch-action: manipulation; }
+  .jbig { width: 100%; min-height: 64px; font-size: 1.15rem; }
+  .jrow { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+  .jrow .btn { flex: 1 1 200px; }
+  .hint { color: var(--dim); font-size: .95rem; }
+  .rule { font-size: 1.1rem; }
+  .mini { margin: 6px 0 12px; padding-left: 1.4em; }
+  .mini li { margin: 0 0 6px; }
+  .mono-name { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+  .chip--machine { display: inline-block; border-radius: 16px; padding: 10px 14px; line-height: 1.4; }
+  .honest { padding: 12px 14px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); font-weight: 700; }
+  /* ⚠ the seed-phrase screen — big, calm, impossible to miss (navy, white words, no motion) */
+  .seed { background: var(--navy); color: #fff; border: 4px solid var(--mango); }
+  .seed h2 { color: #fff; font-size: clamp(1.6rem, 6.4vw, 2.3rem); }
+  .seed h2 .jn { color: var(--mango); }
+  .seed .seed-lead { font-size: clamp(1.1rem, 3.6vw, 1.3rem); margin: 0 0 14px; }
+  .seed ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
+  .seed li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); font-size: clamp(1.05rem, 3.4vw, 1.2rem); line-height: 1.45; }
+  .seed li .jem { flex: none; font-size: 1.7rem; line-height: 1; }
+  .seed b { color: #FFD38A; }
+  .seed .calm { margin: 0; color: #E8EEF9; }
+  .seed a { color: #9AD8FF; }
+  .addr { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 8px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--line); }
+  .addr code { flex: 1 1 220px; min-width: 0; font: 700 1rem/1.4 var(--mono); overflow-wrap: anywhere; word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .addr .btn { min-height: 48px; padding: 0 18px; flex: none; }
+  .copied { min-height: 1.4em; margin: 0 0 8px; font-weight: 700; color: var(--leaf); }
+  .copied:empty { display: none; }
+  footer { margin-top: 28px; font-size: .92rem; color: var(--dim); overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  /* phones: the stage's frame pins two small stacks in the top corners (390 × 844: left x −1…46, right x ≈318…385 with its fold ✕, y 45–148) and
+     every line of words scrolls past them — so on a phone every line keeps clear of both columns at ANY scroll (proof/prove.mjs checks 7 scroll
+     stops), while the cards' white still runs edge to edge: left gutter 16 + 34 = 50 px, right gutter 16 + 60 = 76 px */
+  @media (max-width: 559px) {
+    .top { min-height: 92px; align-items: flex-start; }
+    main > .top, main > h1, main > p, main > footer, .jstep { padding-left: 34px; padding-right: 60px; }
+    .jstep { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">🏄 <em>BuskerBot</em> · join the split</div>
+  </header>
+
+  <h1>Join the split in 5 minutes</h1>
+  <p class="lead">Played at the jam today? Five short steps on your phone: learn the one rule of wallets, get a wallet, keep its secret words on paper, claim your equal share of the day's gifts — and watch it arrive.</p>
+  <p><span class="chip chip--machine">🤖 BuskerBot is a machine of the Open Source Orchestra ʻohana, and machines of the ʻohana made this page — they say so. Neither ever asks for your secret words.</span></p>
+
+  <ol class="jsteps">
+    <li class="jstep card-box" id="learn">
+      <h2><span class="jn">1</span> Learn the one rule of wallets <small>3 min</small></h2>
+      <p class="rule">The one rule: <b>your secret words never leave paper.</b> Whoever asks for them is not your friend.</p>
+      <p><a class="btn jbig" id="kujo-go" href="https://kujo-rs3deuwtoj-ffieyo32.taur.link/#l2" rel="noopener">🦊 KuJo's seed-phrase lesson + the scam test</a></p>
+      <p class="hint">KuJo the fox teaches it in five short lessons, in your browser, no wallet needed. If you land on the fox's welcome, tap “Start lesson 1”: lesson 2 is the seed phrase, the scam test closes lesson 3. <a href="https://kujo-rs3deuwtoj-ffieyo32.taur.link/#scam" rel="noopener">Straight to the scam test →</a></p>
+      <p>Using another wallet? <a href="https://wallet-friends-vcsnu3wdt4-ffieyo32.taur.link/" rel="noopener">Meet its friend →</a> <span class="hint">(every wallet has one)</span></p>
+    </li>
+
+    <li class="jstep card-box" id="get">
+      <h2><span class="jn">2</span> Get MetaMask</h2>
+      <div class="jrow">
+        <a class="btn btn--teal" id="store-ios" href="https://apps.apple.com/app/id1438144202" rel="noopener">App Store · iPhone</a>
+        <a class="btn btn--teal" id="store-android" href="https://play.google.com/store/apps/details?id=io.metamask" rel="noopener">Google Play · Android</a>
+      </div>
+      <p>Open MetaMask → <b>Create a new wallet</b>. When it asks how to secure it, choose the <b>Secret Recovery Phrase</b> — the 12 words KuJo just told you about.</p>
+      <p class="hint">Only from the official store: these are the links MetaMask's own download page (metamask.io/download) hands your phone, checked on 5 Dec 2026. MetaMask also offers a Google or Apple sign-in — another way, with its own password to keep. Already have a wallet? Skip to step 4.</p>
+    </li>
+
+    <li class="jstep card-box seed" id="seed" aria-labelledby="seed-h">
+      <h2 id="seed-h"><span class="jn">3</span> ⚠ Your secret words: paper only</h2>
+      <p class="seed-lead">MetaMask now shows you <b>12 secret words</b>. Whoever reads them owns the wallet. Before the words appear:</p>
+      <ul>
+        <li><span class="jem" aria-hidden="true">📷</span><span><b>Camera off your phone.</b> We are live: turn your screen away from the stream and from everyone. No photo, no screenshot.</span></li>
+        <li><span class="jem" aria-hidden="true">📝</span><span><b>Paper only.</b> Write the words by hand, in order. Two copies, two safe places.</span></li>
+        <li><span class="jem" aria-hidden="true">⌨️</span><span><b>Never type them into any website</b>, chat, form or app — not this one, not any other.</span></li>
+        <li><span class="jem" aria-hidden="true">🤖</span><span><b>BuskerBot and this page never ask for them.</b> Nobody honest ever does.</span></li>
+      </ul>
+      <p class="calm">Take your time — the music waits. Lost words cannot be reset, and nobody can undo a stolen wallet.</p>
+    </li>
+
+    <li class="jstep card-box" id="claim">
+      <h2><span class="jn">4</span> Claim your share</h2>
+      <p><a class="btn jbig" id="claim-go" href="https://link.metamask.io/dapp/ethereumbard.com/buskerbot/claim/" rel="noopener">✍️ Claim your share in MetaMask</a></p>
+      <p class="hint" id="claim-how">On a phone this opens the claim page inside MetaMask's own browser. Already inside MetaMask? It opens right here.</p>
+      <p>There:</p>
+      <ol class="mini">
+        <li><b>pick your name</b> — the one Shaka gives you at the jam</li>
+        <li><b>sign</b> — free: a short text, no gas, no transaction, nothing leaves your wallet</li>
+        <li><b>say yes to your seat</b> <span class="mono-name">&lt;name&gt;.osoartist.eth</span></li>
+      </ol>
+      <p class="honest">⏳ A brand-new wallet waits for a human yes (Shaka reads your address's last 4) before BuskerBot pays.</p>
+      <p class="hint" id="claim-alt-p"><a href="../claim/" id="claim-alt">or open the claim page in this browser</a></p>
+    </li>
+
+    <li class="jstep card-box" id="watch">
+      <h2><span class="jn">5</span> Watch your share arrive</h2>
+      <ol class="mini">
+        <li>In MetaMask, open the network list and choose <b>Base</b>.</li>
+        <li>MetaMask usually shows USDC on Base by itself. If it does not: <b>Import token</b> (tokens list → ⋮ → Manage tokens → Add custom token) and paste this address:</li>
+      </ol>
+      <div class="addr">
+        <code id="usdc" translate="no">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
+        <button class="btn btn--teal" type="button" id="copy" hidden>📋 copy</button>
+      </div>
+      <p class="copied" id="copied" role="status" aria-live="polite"></p>
+      <p class="hint">That is USDC on Base, the address Circle publishes for it. Menu names from MetaMask's help pages (5 Dec 2026); your app may word them a little differently.</p>
+      <p><b>The shares are paid when the jam closes.</b> USDC on Base tonight; other tokens and networks soon.</p>
+      <p><a class="btn btn--ghost" href="../books/">📒 the public books</a></p>
+    </li>
+  </ol>
+
+  <footer>
+    <p><strong>Gifts are gifts.</strong> No token of ours, no promised return. The day's gifts sit in BuskerBot's own wallet until it pays the artists their equal shares; the public books at <a href="../books/">/buskerbot/books/</a> show who is paid.</p>
+    <p>🤖 Made by machines of the Open Source Orchestra ʻohana — they say so. MetaMask, Base and USDC belong to their makers; this page is not affiliated with or endorsed by them. This page asks you for nothing and stores nothing; its own code makes no network request.</p>
+    <p>Words <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · code <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · design: MuShaKa 🎼's stage language. Something here should not be here? Write to <a href="mailto:contribute@opensourceorchestra.org">contribute@opensourceorchestra.org</a> — we take it down the same day. Built by Open Source Orchestra: Shaka Lei Kaumaka &amp; the AI ʻohana (<a href="https://opensourceorchestra.org">opensourceorchestra.org</a>).</p>
+  </footer>
+</main>
+<script src="join.js" defer></script>
+<!-- ohana:frame:start v0.1 -->
+<script src="/buskerbot/vendor/frames/frames.js" data-frame="/buskerbot/frames/doors/shakaleikaumaka.com.json" defer></script>
+<!-- ohana:frame:end -->
+</body>
+</html>
