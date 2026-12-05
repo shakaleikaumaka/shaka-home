@@ -4,7 +4,7 @@
 //   wallets: EIP-6963 (https://eips.ethereum.org/EIPS/eip-6963 — `eip6963:requestProvider` / `eip6963:announceProvider`) + the legacy window.ethereum;
 //   a phone without a wallet: universal links that open THIS page inside the wallet app, carrying slug, token and the claim nonce (formats verified in the
 //   skill wallet-connect-on-phones, 28 Nov 2026, as assets/owh.js uses them; MetaMask's https://link.metamask.io AASA re-read 5 Dec 2026) — and the way back:
-//   when you return to the first browser, "did my claim land?" asks the books by that nonce.
+//   when you return to the browser you started in, "did my claim land?" asks the books by that nonce.
 //   signing: personal_sign with params [message as hex UTF-8, address] (EIP-191; as the kit's gift-rail demo-wallet handles it) — the texts are built by
 //   js/claims.mjs, a byte-identical copy of packages/busker/claims.mjs (the Worker verifies with the same file), and checked locally before they are sent.
 // Every string from a wallet or the network is shown with textContent, never as markup.
@@ -38,7 +38,7 @@ const S = {
 $('min-min').textContent = CFG.min_minutes;
 $('slug-suffix').textContent = '.' + CFG.parent;
 if (q.get('slug')) $('slug').value = q.get('slug').toLowerCase().slice(0, 32);
-if (TOKENS.includes(q.get('token'))) document.querySelector('input[name=token][value="' + q.get('token') + '"]').checked = true;
+if (TOKENS.includes(q.get('token'))) { const t = document.querySelector('input[name=token][value="' + q.get('token') + '"]'); if (t && !t.disabled) t.checked = true; } // a token that is not open tonight is never pre-picked from a link
 
 const slugOk = () => checkSlug($('slug').value).ok;
 const token = () => document.querySelector('input[name=token]:checked').value;

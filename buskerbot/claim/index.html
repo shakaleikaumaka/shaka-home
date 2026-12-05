@@ -117,12 +117,12 @@
       <fieldset>
         <legend>Token</legend>
         <div class="chips" id="tokens">
-          <label><input type="radio" name="token" value="USDC" checked> USDC <small>the sure path tonight</small></label>
-          <label><input type="radio" name="token" value="ETH"> ETH</label>
-          <label><input type="radio" name="token" value="cbBTC"> cbBTC</label>
-          <label><input type="radio" name="token" value="DAI"> DAI</label>
+          <label><input type="radio" name="token" value="USDC" checked> USDC <small>paid tonight</small></label>
+          <label><input type="radio" name="token" value="ETH" disabled> ETH <small>soon</small></label>
+          <label><input type="radio" name="token" value="cbBTC" disabled> cbBTC <small>soon</small></label>
+          <label><input type="radio" name="token" value="DAI" disabled> DAI <small>soon</small></label>
         </div>
-        <p class="hint">ETH, cbBTC and DAI: BuskerBot swaps your USDC share on Base through Uniswap before it sends. If that swap is not ready when it pays, it tells you and asks you to claim again in USDC — nothing is lost.</p>
+        <p class="hint">USDC on Base is what BuskerBot pays tonight. ETH, cbBTC and DAI (your USDC share swapped on Base through Uniswap) are designed, not built yet — they open here when they work.</p>
       </fieldset>
       <fieldset>
         <legend>Network</legend>
