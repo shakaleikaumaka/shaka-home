@@ -136,5 +136,5 @@
     while (st.c.firstChild) st.c.removeChild(st.c.firstChild);
     if (st.oldStyle === null) st.c.removeAttribute('style'); else st.c.setAttribute('style', st.oldStyle);
   }
-  if (w.QRScenes) w.QRScenes.register('wormhole', { emoji: '🌈', label: 'Wormhole', mount: mount, unmount: unmount });
+  if (w.QRScenes) w.QRScenes.register('wormhole', { emoji: '🌈', label: 'Psychedelic Wormhole Rainbow Kaleidoscope', mount: mount, unmount: unmount });
 })(window);

@@ -56,27 +56,27 @@
         "kind": "door",
         "id": "scene-wormhole",
         "emoji": "🌈",
-        "label": "Wormhole",
+        "label": "Psychedelic Wormhole Rainbow Kaleidoscope",
         "href": "/buskerbot/qr/?scene=wormhole",
-        "tip": "The wormhole scene: a rainbow kaleidoscope journey behind the QR.",
+        "tip": "The Psychedelic Wormhole Rainbow Kaleidoscope: a rainbow kaleidoscope journey through a wormhole, behind the QR.",
         "anim": "spin"
       },
       {
         "kind": "door",
         "id": "scene-nature",
         "emoji": "🌍",
-        "label": "Nature",
+        "label": "Mother Nature Explorer",
         "href": "/buskerbot/qr/?scene=nature",
-        "tip": "The nature scene: forests, oceans, mountains, beaches, jungles, valleys behind the QR.",
+        "tip": "Mother Nature Explorer: a turning globe that dives into forests, oceans, mountains, beaches, jungles and valleys, behind the QR.",
         "anim": "sway"
       },
       {
         "kind": "door",
         "id": "scene-cosmos",
         "emoji": "🌌",
-        "label": "Cosmos",
+        "label": "Universe Explorer",
         "href": "/buskerbot/qr/?scene=cosmos",
-        "tip": "The cosmos scene: a journey through space behind the QR.",
+        "tip": "Universe Explorer: a journey through space (stars, warp streaks, nebulae, a passing planet or moon) behind the QR.",
         "anim": "pulse"
       },
       {

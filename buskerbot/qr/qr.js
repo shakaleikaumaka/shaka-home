@@ -11,6 +11,7 @@
   var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var SCENES = ['desk', 'wormhole', 'nature', 'cosmos', 'photos', 'title'];
   var EMOJI = { desk: '🖥', wormhole: '🌈', nature: '🌍', cosmos: '🌌', photos: '📸', title: '🔤' };
+  var NAME = { wormhole: 'Psychedelic Wormhole Rainbow Kaleidoscope', nature: 'Mother Nature Explorer', cosmos: 'Universe Explorer' }; // Shaka's own names for the three backdrops (5 Dec 2026)
 
   function shuffle(n) {
     var order = [], i, j, t;
@@ -158,7 +159,7 @@
   function announce(name) {
     if (!cap) return;
     if (name === 'desk') { cap.textContent = deskCap; return; }
-    var label = (current && current.label) || name;
+    var label = NAME[name] || (current && current.label) || name;
     cap.textContent = (EMOJI[name] || '') + ' ' + label + ' — the small code still gifts the Bard from any wallet. Keys 1–6 or the frame\'s doors change the scene.';
   }
   function go(name) {

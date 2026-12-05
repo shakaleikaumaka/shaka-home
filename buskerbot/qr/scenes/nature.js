@@ -227,5 +227,5 @@
     while (st.c.firstChild) st.c.removeChild(st.c.firstChild);
     if (st.oldStyle === null) st.c.removeAttribute('style'); else st.c.setAttribute('style', st.oldStyle);
   }
-  if (w.QRScenes) w.QRScenes.register('nature', { emoji: '🌍', label: 'Nature', mount: mount, unmount: unmount, biomes: BIOMES.map(function (b) { return b.id; }), timing: { globe: GLOBE, zoom: ZOOM, vignette: VIG, cycle: CYCLE } });
+  if (w.QRScenes) w.QRScenes.register('nature', { emoji: '🌍', label: 'Mother Nature Explorer', mount: mount, unmount: unmount, biomes: BIOMES.map(function (b) { return b.id; }), timing: { globe: GLOBE, zoom: ZOOM, vignette: VIG, cycle: CYCLE } });
 })(window);
