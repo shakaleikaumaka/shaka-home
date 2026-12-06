@@ -16,7 +16,7 @@
     "data": "CC-BY-SA-4.0"
   },
   "gift": {
-    "pool": "https://shakaleikaumaka.com/buskerbot/gift/"
+    "pool": "https://shakaleikaumaka.com/buskerbot/#give"
   },
   "slots": {
     "top-left": [
@@ -104,7 +104,7 @@
         "id": "gift",
         "emoji": "🌊",
         "label": "Give",
-        "href": "https://shakaleikaumaka.com/buskerbot/gift/",
+        "href": "https://shakaleikaumaka.com/buskerbot/#give",
         "pin": true,
         "tip": "Give to the day's artists and the Bard — every gift lands in BuskerBot's own wallet and is shared equally among the day's artists.",
         "anim": "sway"
