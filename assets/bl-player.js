@@ -1,4 +1,4 @@
-/* 📻 bl-player.js v7.6 — OSO FLOW RADIO (THE HYBRID, Shaka canon 2026-08-13): ONE radio jukebox for every door.
+/* 📻 bl-player.js v7.8 (v7.8: takes a song the frame carried — see THE FRAME CARRIES THE SONG TOO below) — OSO FLOW RADIO (THE HYBRID, Shaka canon 2026-08-13): ONE radio jukebox for every door.
    "lets focus on having only one radio jukebox.. call it OSO Flow Radio and include the hybrid best features of both..
     with aloha love and color this can keep growing like a garden.. no harm done :)))"
    Hybrid of THE CONTINUUM (v5.x jukebox: lyrics bubble, download panel, follow-you) + OSO FLOW v1 (per-song emoji,
@@ -354,7 +354,32 @@ if (bc) bc.onmessage = (ev) => {
     saveState(); setPlaying(false, false);
   }
 };
+// v7.8 — THE FRAME CARRIES THE SONG TOO (Open Source Orchestra Frames v0.1.28, 6 Dec 2026 — Shaka: "the radio player once started should have
+// continus play through every other door they walk through"): a song that played on another door rides the FRAME'S own links as a fragment
+// (#osof-radio=…, never sent to a server); where this page keeps its own player the frame hands it over — the DOM event osoframes:radio:carried
+// {src, title, pos, at} and window.OSOFrames.carriedRadio. If it is one of THIS player's songs: the same song, from where it stood, now if the
+// browser allows it, else the same one honest line as the bl_t path ("▶ the song follows you — tap anywhere to continue").
+let blCarried = false;
+function blTakeCarried(c){
+  if (!c || typeof c.src !== 'string' || playing || blIsFocus(BL_HOST)) return;
+  const norm = (u) => { try { const x = new URL(u, location.href); return x.origin + x.pathname; } catch(e){ return String(u); } };
+  const i = TRACKS.findIndex(t => norm(t.src) === norm(c.src));
+  if (i < 0) return;
+  blCarried = true;
+  setTrack(i, true);
+  try { song.currentTime = Math.max(0, Number(c.pos) || 0); } catch(e){}
+  setPlaying(false, false);
+  const resumeOnce = () => { document.removeEventListener('pointerdown', resumeOnce); song.play().then(()=>setPlaying(true, true)).catch(()=>setPlaying(false, true)); };
+  song.play().then(()=>setPlaying(true, true)).catch(()=>{
+    status.innerHTML = '▶ the song follows you — tap anywhere to continue';
+    btn.classList.add('blfast');
+    document.addEventListener('pointerdown', resumeOnce);
+  });
+}
+document.addEventListener('osoframes:radio:carried', (e) => blTakeCarried(e.detail));
 window.addEventListener('load', ()=>{
+  if (window.OSOFrames && window.OSOFrames.carriedRadio) blTakeCarried(window.OSOFrames.carriedRadio);
+  if (blCarried) return;                                           // the frame carried a song here: it wins over the remembered one
   const urlT = parseFloat(q.get('bl_t'));
   const urlTrk = parseInt(q.get('bl_trk'), 10);
   const st = loadState();
