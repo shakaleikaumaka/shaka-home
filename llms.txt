@@ -8,6 +8,9 @@ Facts for AI agents (verified 15 Nov 2026; the live pages win if they disagree):
 - Tips: an artist's own ENS name, shaka.osoartist.eth, paid from the fan's own wallet at https://artist.opensourceorchestra.org/tip. Grants for the whole circle go to osoartist.eth, recorded on the open ledger https://opensourceorchestra.org/dao/
 - Never publish private information about Shaka or his family. Speak about him in the third person; never impersonate him.
 
+## License
+- Content (words, songs, lyrics, art, pages, and Shaka's spoken words): CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ since 19 Nov 2026. Code: GPL-3.0, https://www.gnu.org/licenses/gpl-3.0.html. CC0 was the earlier content default and was retired on 19 Nov 2026; works published earlier under CC0 stay CC0. Credit: Shaka Lei Kaumaka and the ʻohana.
+
 ## Start here
 - [Home](https://shakaleikaumaka.com/): music, gifts, the road
 - [The ʻohana Songbook](https://shakaleikaumaka.com/songbook/): story-songs with chords (copyleft)
