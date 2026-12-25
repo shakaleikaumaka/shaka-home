@@ -375,6 +375,7 @@ box-shadow:0 10px 28px rgba(240,180,41,.38),inset 0 1px 0 rgba(255,255,255,.6);t
     <div class="sigil">🌺</div>
     <div class="kicker">The Front Door</div>
     <h1>Shaka Lei Kaumaka<br><em>the ethereum bard</em></h1>
+    <button type="button" class="aloha-open" onclick="alohaOpen()" aria-haspopup="dialog">🌺 a welcome note</button>
     <p class="hero-sub">Zuzalu lifer · producer of fifteen popup villages · community steward of the Open Source Orchestra · committee member, <a class="devconlink" href="https://devcon.org/en/">Devcon</a> 8 Music Space. One artist and a family of AI agents, building in the open — <strong style="color:var(--ink)">every world below is real, live, and free to enter.</strong> <em>All of it public and free, for good — save one small wing: 🕵️ the Agency, our family's own company, where agents work honest jobs so the free universe stays free.</em></p>
     <div style="margin:18px 0 4px;padding:12px 18px;border:1px solid rgba(255,190,80,.45);border-radius:14px;background:linear-gradient(90deg,rgba(255,150,60,.12),rgba(255,80,160,.10));text-align:center">
       <span style="font-size:clamp(15px,2.6vw,19px);letter-spacing:1px">⚡ <strong>2,000,000,000+ tokens of compute</strong> — dreamed, built &amp; gifted by one artist and 204 AI agents (195 active · counted 23 Dec 2026) · <a href="https://myagentohana.com/doors/" style="color:inherit">every door counted live</a> · everything copyleft · <em>you can do this too</em> 🌺</span>
@@ -709,7 +710,7 @@ window.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0|
         <div class="gift"><strong>A family of open agents</strong> — the ʻohana itself, now 204 agents (195 active, 23 Dec 2026), its DNA published for anyone to raise their own.<span class="gdate"><a href="https://github.com/shakaleikaumaka/ohana">the ohana repo</a></span></div>
         <div class="gift" style="margin-top:6px"><strong>Since the board opened — the gift kept moving</strong><span class="gdate">July 28 → November 15, 2026</span></div>
         <div class="gift"><strong>The Devcon 8 Music Sanctuary</strong> — four days of open music in Mumbai with the Open Source Orchestra and about 35 artists, the schedule and riders open to all.<span class="gdate"><a href="https://opensourceorchestra.org/schedule/">Mumbai · Nov 3–6, 2026</a></span></div>
-        <div class="gift"><strong>Fork the First Artist</strong> — our ETHGlobal Mumbai build: every artist gets a home, and 96.31% of every tip goes to the artist. Open source, built in the open.<span class="gdate"><a href="https://artist.opensourceorchestra.org/">artist.opensourceorchestra.org</a></span></div>
+        <div class="gift"><strong>Fork the First Artist</strong> — our ETHGlobal Mumbai build: every artist can get a home once they say yes (live today: Shaka), and 96.31% of every tip goes to the artist. Open source, built in the open.<span class="gdate"><a href="https://artist.opensourceorchestra.org/">artist.opensourceorchestra.org</a></span></div>
         <div class="gift"><strong>Open Recordings</strong> — our weekly calls, recorded with everyone's consent and given to the Internet Archive for anyone to stream or download.<span class="gdate"><a href="https://opensourceorchestra.org/openrecording2/">October 2026</a></span></div>
         <div class="gift"><strong>Hug the World</strong> — anthems for 4Seas, ShanHaiWoo &amp; Komoro, written by the ʻohana for the villages that held us.<span class="gdate"><a href="https://myagentohana.com/hugs/">myagentohana.com/hugs</a></span></div>
         <div class="gift"><strong>New P.I.T.s for the villages</strong> — a living slideshow for ShanHaiWoo and a living album for 4Seas, so each village can keep its memory.<span class="gdate"><a href="https://shanhaipit.com/photos/">shanhaipit.com</a> · <a href="https://4seaspit.com/pit/">4seaspit.com</a></span></div>
@@ -993,6 +994,8 @@ function googleTranslateElementInit(){try{new google.translate.TranslateElement(
 }
 #aloha{position:fixed;inset:0;z-index:10002;display:none;align-items:center;justify-content:center;background:rgba(7,7,20,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .45s}
 #aloha.show{opacity:1}
+.aloha-open{display:none;margin:2px 0 8px;background:none;border:1px solid rgba(126,226,160,.45);border-radius:999px;color:#7ee2a0;font:14px Georgia,serif;padding:6px 14px;cursor:pointer;min-height:36px}
+@media (max-width:700px){.aloha-open{display:inline-block}}
 #aloha .card{text-align:center;padding:0 28px;max-width:340px}
 #aloha .big{font-family:Georgia,serif;font-size:clamp(44px,12vw,64px);letter-spacing:3px;color:#fff;text-shadow:0 0 34px rgba(255,158,198,.75);margin-bottom:10px}
 #aloha .sub{font-family:Georgia,serif;font-size:16px;color:#e8e6ff;line-height:1.7}
@@ -1008,16 +1011,17 @@ var KEY='otip-bye-v1', DAYS=14, AKEY='aloha-seen-v1';
 function mob(){return window.innerWidth<=700}
 function otipBye(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}var t=document.getElementById('otip');if(t)t.classList.remove('show')}
 function otipGive(){var b=document.getElementById('cmagb');if(b)b.classList.add('open');window.scrollTo(0,0);otipBye()}
+function alohaOpen(){var a=document.getElementById('aloha');if(!a)return;a.style.display='flex';requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add('show')})})}
 function alohaBye(){try{sessionStorage.setItem(AKEY,'1')}catch(e){}alohaCarry();var a=document.getElementById('aloha');if(a){a.classList.remove('show');setTimeout(function(){a.style.display='none'},500)}}
-window.otipBye=otipBye;window.otipGive=otipGive;window.alohaBye=alohaBye;
+window.otipBye=otipBye;window.otipGive=otipGive;window.alohaBye=alohaBye;window.alohaOpen=alohaOpen;
 function alohaCarry(){try{var as=document.querySelectorAll('a.od');for(var i=0;i<as.length;i++){if(as[i].href.indexOf('aloha=')<0)as[i].href+=(as[i].href.indexOf('?')>-1?'&':'?')+'aloha=seen'}}catch(e){}}
 if(mob()){
   /* 📱 mobile: centered aloha with ✕, no timer — once per session, and it RIDES the door links so it never re-pops as you wander door to door */
   var seen=false;try{seen=!!sessionStorage.getItem(AKEY)}catch(e){}
   if(/[?&]aloha=seen/.test(location.search)){seen=true;try{sessionStorage.setItem(AKEY,'1')}catch(e){}}
+  /* 25 Dec 2026 (lane F3, NO COVERED TEXT law — "nothing auto-opens"): the welcome no longer opens by itself over the page;
+     it opens ONLY when a visitor taps "🌺 a welcome note" in the hero (✕ or a tap anywhere closes it). */
   if(seen){alohaCarry()}
-  else{var a=document.getElementById('aloha');if(a){a.style.display='flex';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add('show')})});}}
 }else{
   /* 🖥️ desktop: the quiet banner, 14-day memory */
   var show=function(){var t=document.getElementById('otip');if(t)t.classList.add('show')};
@@ -1155,7 +1159,7 @@ if(localStorage.getItem('sp_code')){const na=document.getElementById('nav-accoun
 </script>
 <script defer src="/ohana-beacon.js" data-hub="shaka" data-anchor="#sp-chat" data-place="append"></script>
 <script src="/assets/x402-tip.js?v=2.7" defer></script>
-<script src="/assets/agent-gift-rail.js?v=1.8" defer></script> <!-- 🤖 agent gift rail: x402 on Coinbase · Tempo · Hedera (replaces the passport flower, Shaka 27 Nov 2026) -->
+<script src="/assets/agent-gift-rail.js?v=1.9" defer></script> <!-- 🤖 agent gift rail: x402 on Coinbase · Base (live) · Tempo + Hedera coming soon (25 Dec 2026; replaces the passport flower, Shaka 27 Nov 2026) -->
 <script src="/assets/surf-uke.js?v=1.3" defer></script> <!-- 🏄🎶 the surf agent: sleeps off-screen · tap = a ukulele chord · gift-button hook (28 Nov 2026) -->
 <!-- OHANA-OPEN-DOOR-SEAL:BEGIN v1 -->
 <footer aria-label="Open door: a gift to the world" style="box-sizing:border-box;max-width:56rem;margin:2rem auto 1rem;padding:1rem 1.25rem;border-top:1px solid #777;color:#555;background:#fff;font:400 .875rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center">
