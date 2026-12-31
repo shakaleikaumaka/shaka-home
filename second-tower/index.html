@@ -47,7 +47,26 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:28px 0 0;text-al
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;grid-row:1}.doors{grid-template-columns:repeat(2,1fr)}.lyrics{grid-template-columns:repeat(2,1fr)}#queue li:nth-child(n+4){display:none}.hero{padding:42px 28px}}
 @media(max-width:600px){body{padding-bottom:125px}.wrap{padding:0 14px}nav{padding:14px 0}.brand{font-size:15px}.navlinks{gap:12px;font-size:12px}.navlinks .original{display:none}.hero{padding:34px 20px 28px;border-radius:22px;background:linear-gradient(180deg,rgba(15,9,35,.72),rgba(20,12,43,.91)),url('img/devcon8.jpg') center/cover}h1{font-size:49px;letter-spacing:-1.6px}.hero p{font-size:17px}.stats{gap:18px;margin-top:25px;padding-top:17px}.stats b{font-size:22px}.juka{margin:18px 0 28px;padding:13px;gap:10px}.juka p{font-size:15px}.juka-icon{font-size:27px}h2{font-size:27px}.track{grid-template-columns:43px minmax(0,1fr);gap:10px;padding:12px}.track-art{width:43px;height:43px;font-size:21px}.track h3{font-size:16px}.track-actions{grid-column:2}.lyrics{grid-template-columns:1fr}.doors{grid-template-columns:repeat(2,1fr)}.door{min-height:85px}.section-head{display:block}.section-head>*+*{margin-top:8px}.eyebrow{font-size:10px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.track-external .track-art{display:flex;align-items:center;justify-content:center}.external-link{display:inline-block;text-decoration:none;white-space:normal;max-width:190px;text-align:center}</style>
+.track-external .track-art{display:flex;align-items:center;justify-content:center}.external-link{display:inline-block;text-decoration:none;white-space:normal;max-width:190px;text-align:center}
+.contribute{position:relative;overflow:hidden;scroll-margin-top:20px;margin:30px 0 38px;padding:38px 40px 28px;border:1px solid rgba(255,214,92,.38);border-radius:28px;background:radial-gradient(circle at 100% 0%,rgba(255,126,156,.28),transparent 40%),radial-gradient(circle at 0% 100%,rgba(112,201,237,.20),transparent 45%),linear-gradient(125deg,rgba(76,30,112,.82),rgba(28,24,82,.88));box-shadow:0 20px 55px #0003}
+.contribute:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ff7e9c,#ffba69,#ffd65c,#8ee0ad,#70c9ed,#b49aff)}
+.contribute h2{font-size:clamp(28px,4vw,39px);margin-bottom:12px;color:#fff5df}
+.contribute-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.contribute p.lead{font-size:19px;line-height:1.55;margin:14px 0;color:#fff5df}
+.contribute p,.contribute li{font-family:system-ui,sans-serif}
+.contribute .licenses{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.contribute .licenses span{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:99px;padding:6px 12px;font:700 12px system-ui,sans-serif;color:#fff5df}
+.contribute .actions{margin-top:24px}
+.contribute-card{background:rgba(12,9,35,.48);border:1px solid var(--line);border-radius:21px;padding:23px 24px}
+.contribute-card h3{font-size:22px;margin:0 0 12px;color:#ffd65c}
+.contribute-card p{font-size:15px;line-height:1.6;color:#fff5df;margin:0 0 12px;overflow-wrap:anywhere}
+.contribute-card ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.contribute-card li{display:flex;gap:11px;font-size:15px;line-height:1.45;color:#fff5df}
+.contribute-card li span{flex:none;width:23px;text-align:center}
+.contribute-note{margin:25px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:#e4d9ef}
+@media(max-width:850px){.contribute-grid{grid-template-columns:1fr;gap:24px}.contribute{padding:30px 24px 23px}}
+@media(max-width:600px){.contribute{padding:27px 18px 20px;border-radius:22px;margin:22px 0 28px}.contribute p.lead{font-size:17px}.contribute-card{padding:19px 16px}.contribute .actions .btn{width:100%}}
+</style>
 </head>
 <body data-second-tower="main">
 <div class="rainbow"></div>
@@ -58,12 +77,36 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:28px 0 0;text-al
 <span class="eyebrow">🎆 A New Year gift · 2027</span>
 <h1>Second Tower<em>Radio</em></h1>
 <p>Listening to the music of us and all our friends. 🦋 Press play, walk through our world, and let the songs come with you.</p>
-<div class="actions"><button class="btn gold" id="listen" type="button">▶ Listen together</button><button class="btn" id="jukaPick" type="button">🎲 Juka’s surprise mix</button><button class="btn" id="share" type="button">📣 Share</button></div>
+<div class="actions"><button class="btn gold" id="listen" type="button">▶ Listen together</button><button class="btn" id="jukaPick" type="button">🎲 Juka’s surprise mix</button><a class="btn" href="#contribute">🎶 Share your music</a><button class="btn" id="share" type="button">📣 Share</button></div>
 <div class="stats"><div><b id="trackCount">19</b>playable recordings</div><div><b>4</b>Shaka, ʻohana & friends</div><div><b id="durationCount">—</b>of music & readings</div></div>
 </header>
 <p class="creditphoto">Photo: official Devcon 8 photographers 🙏</p>
 
 <div class="juka"><div class="juka-icon" aria-hidden="true">📻</div><div><b>Juka is your radio host</b><p id="jukaMessage" aria-live="polite">Aloha! I’m Juka. Shaka, our AI ʻohana and our friends are all here — take our downloadable songs home with you. 💛</p></div><button class="love" id="love" type="button" aria-label="Send love">💛</button></div>
+
+<section class="contribute" id="contribute" aria-labelledby="contributeTitle">
+<div class="contribute-grid">
+<div>
+<h2 id="contributeTitle">🎶 Share your music with the tower</h2>
+<p class="lead">This tower belongs to all of us. 🌈🦋</p>
+<p class="section-copy">Send a song you made and own, released under an open license, so anyone can play, download and remix it with credit to you. We prefer <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> or <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a>, and <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> is welcome too.</p>
+<div class="licenses" aria-label="Welcome licenses"><span>💛 CC BY-SA 4.0</span><span>🩵 CC BY</span><span>🌸 CC0 welcome</span></div>
+<div class="actions"><a class="btn gold" id="sendSong" href="mailto:contribute@opensourceorchestra.org?subject=Song%20for%20the%20Second%20Tower&amp;body=Song%20title%3A%0D%0ACredit%20me%20as%20%28first%20name%20or%20handle%29%3A%0D%0ALicense%20%28CC%20BY-SA%204.0%2C%20CC%20BY%2C%20CC0%2C%20or%20another%20open%20license%29%3A%0D%0AAudio%20download%20link%20%28or%20attach%20the%20audio%20file%29%3A%0D%0A%0D%0AI%20own%20the%20rights%20to%20this%20song%20and%20agree%20to%20it%20being%20shared%20on%20the%20Second%20Tower.">✉️ Send your song</a><a class="btn" href="https://forms.gle/k1XcenXRBaY6K87G6" target="_blank" rel="noopener noreferrer">🎻 Join the orchestra ↗</a></div>
+</div>
+<div class="contribute-card">
+<h3>How to send a song</h3>
+<p>Email <a class="contribute-email" href="mailto:contribute@opensourceorchestra.org?subject=Song%20for%20the%20Second%20Tower&amp;body=Song%20title%3A%0D%0ACredit%20me%20as%20%28first%20name%20or%20handle%29%3A%0D%0ALicense%20%28CC%20BY-SA%204.0%2C%20CC%20BY%2C%20CC0%2C%20or%20another%20open%20license%29%3A%0D%0AAudio%20download%20link%20%28or%20attach%20the%20audio%20file%29%3A%0D%0A%0D%0AI%20own%20the%20rights%20to%20this%20song%20and%20agree%20to%20it%20being%20shared%20on%20the%20Second%20Tower.">contribute@opensourceorchestra.org</a> with:</p>
+<ul>
+<li><span aria-hidden="true">🎧</span><div>The audio file or a download link</div></li>
+<li><span aria-hidden="true">🎵</span><div>The song title</div></li>
+<li><span aria-hidden="true">🌺</span><div>The name you want credited (first name or handle)</div></li>
+<li><span aria-hidden="true">📜</span><div>The open license you chose</div></li>
+<li><span aria-hidden="true">🤝</span><div>A line saying you own the rights and agree to the song being shared on the tower</div></li>
+</ul>
+</div>
+</div>
+<p class="contribute-note">💛 A human listens to every song before it plays on the tower. Artists can ask to have a song removed anytime by writing to the same address, <a href="mailto:contribute@opensourceorchestra.org">contribute@opensourceorchestra.org</a>.</p>
+</section>
 
 <div class="layout" id="music">
 <section aria-labelledby="musicTitle">
