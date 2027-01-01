@@ -35,6 +35,25 @@
     }, { rootMargin: '80px' }).observe(root);
   }
 
+
+  // Copy the ENS name. No wallet connection and no transaction.
+  root.querySelectorAll('.cl27-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-copy') || '';
+      var status = btn.parentElement && btn.parentElement.parentElement
+        ? btn.parentElement.parentElement.querySelector('.cl27-copy-status')
+        : null;
+      function say(ok) {
+        if (status) status.textContent = ok ? 'Copied · 已复制' : 'Copy failed · 复制失败';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () { say(true); }, function () { say(false); });
+      } else {
+        say(false);
+      }
+    });
+  });
+
   // Old links to the swipe panel now land on the ledger at the top.
   if (location.hash === '#circularity-ledger-2027') {
     root.scrollIntoView({ block: 'start' });

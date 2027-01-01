@@ -289,3 +289,36 @@
   #cl27 .cl27-bfly { opacity: .9; }
   #cl27 .cl27-mote { opacity: .6; }
 }
+
+/* ---- ways to give: Giveth, osoartist.eth, grants up to $10,000 ---- */
+#cl27 .cl27-ways { width: 100%; }
+#cl27 .cl27-ways-title { margin: 0 0 12px; color: #ffd97a; font-family: var(--serif,Georgia,serif); font-size: 1.05rem; letter-spacing: .04em; }
+#cl27 .cl27-ways-grid { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: center; }
+#cl27 .cl27-way {
+  border: 1px solid rgba(240,180,41,.28); border-radius: 18px;
+  background: linear-gradient(165deg, rgba(240,180,41,.08), rgba(23,17,38,.72));
+  padding: 14px 14px 12px;
+}
+#cl27 .cl27-way-kicker { margin: 0 0 8px; color: #ffe9a8; font-size: .86rem; line-height: 1.4; }
+#cl27 .cl27-ens { margin: 2px 0 4px; font-family: var(--serif,Georgia,serif); font-size: 1.45rem; color: #fff6d6; letter-spacing: .02em; }
+#cl27 .cl27-addr { margin: 0 0 6px; color: var(--cl-muted); font-size: .74rem; line-height: 1.45; overflow-wrap: anywhere; }
+#cl27 .cl27-addr code { color: #d9f7ef; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; }
+#cl27 .cl27-way-note { margin: 6px 0 0; color: var(--cl-muted); font-size: .82rem; line-height: 1.5; }
+#cl27 .cl27-way-note a, #cl27 .cl27-enslink { color: #9fe8dc; }
+#cl27 .cl27-way-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; }
+#cl27 .cl27-copy, #cl27 .cl27-enslink {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(240,180,41,.4);
+  background: rgba(240,180,41,.08); color: #f3ead8; font: inherit; font-size: .82rem; text-decoration: none; cursor: pointer;
+}
+#cl27 .cl27-copy:hover, #cl27 .cl27-enslink:hover { background: rgba(240,180,41,.16); color: #fff; }
+#cl27 .cl27-copy-status { min-height: 1.1em; margin: 6px 0 0; color: #9fe8dc; font-size: .76rem; }
+@media (min-width: 800px) {
+  #cl27 .cl27-ways-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  #cl27 .cl27-links { flex-direction: column; }
+}
+
+#cl27 .cl27-pool { border-color: rgba(125, 211, 252, .55); background: rgba(56, 189, 248, .10); }
+#cl27 .cl27-pool:hover { background: rgba(56, 189, 248, .18); color: #fff; }
+#cl27 .cl27-rail { display: flex; flex-direction: column; align-items: center; }
+#cl27 .cl27-rail .cl27-give { margin-top: 4px; }
